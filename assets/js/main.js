@@ -1,0 +1,67 @@
+document.documentElement.classList.remove('no-js');
+
+// Mobile menu toggle.
+const toggle = document.querySelector('.menu-toggle');
+const nav = document.getElementById('site-nav');
+if (toggle && nav) {
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav.classList.toggle('is-open', !open);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && nav.classList.contains('is-open')) {
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+      toggle.focus();
+    }
+  });
+}
+
+// Inquiry buttons: <a class="inquire" data-title="Flying Souls">Inquire about this piece</a>
+// Opens an email to Nathalie with the painting's title and page already filled in.
+const INQUIRY_EMAIL = 'ngribinski@gmail.com';
+function wireInquiry(link) {
+  const title = link.dataset.title;
+  const subject = `Inquiry: "${title}"`;
+  const body = `Hello Nathalie,\n\nI'm interested in your painting "${title}" (${location.href}).\n\nCould you tell me more about its availability and price?\n\nThank you,\n`;
+  link.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if (!link.getAttribute('aria-label')) {
+    link.setAttribute('aria-label', `Inquire about "${title}" by email`);
+  }
+}
+document.querySelectorAll('.inquire[data-title]').forEach(wireInquiry);
+
+// Click a painting to see it larger, with its caption and inquiry button.
+const artImages = document.querySelectorAll('.art-grid .artwork img');
+if (artImages.length) {
+  const box = document.createElement('dialog');
+  box.className = 'lightbox';
+  box.setAttribute('aria-label', 'Enlarged painting');
+  box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
+    '<div class="lightbox-inner"><img alt=""><div class="lightbox-caption"></div></div>';
+  document.body.appendChild(box);
+  const bigImg = box.querySelector('img');
+  const caption = box.querySelector('.lightbox-caption');
+  box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner')) box.close(); });
+  artImages.forEach((img) => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    const open = () => {
+      const fig = img.closest('figure');
+      bigImg.src = img.src;
+      bigImg.alt = img.alt;
+      const title = fig.querySelector('.artwork-title')?.textContent || '';
+      const meta = [...fig.querySelectorAll('.artwork-meta')].map((m) => m.textContent).join(' · ');
+      caption.innerHTML = '';
+      const t = document.createElement('strong'); t.textContent = title; caption.append(t);
+      if (meta) { caption.append(document.createElement('br'), meta); }
+      const inquire = fig.querySelector('.inquire');
+      if (inquire) { caption.append(document.createElement('br'), inquire.cloneNode(true)); }
+      box.showModal();
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+}
