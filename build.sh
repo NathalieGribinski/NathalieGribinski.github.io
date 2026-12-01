@@ -1,0 +1,97 @@
+#!/bin/bash
+# Builds the website from src/ into site/.
+#
+# Each file in src/pages/ starts with a few settings lines, then a line "---",
+# then the page's own content:
+#
+#   title: About Nathalie Gribinski
+#   description: One sentence for Google results.
+#   nav: about
+#   ---
+#   <section>...</section>
+#
+# File names become addresses:
+#   index.html            -> /
+#   about.html            -> /about/
+#   paintings--dots.html  -> /paintings/dots/
+#
+# Run:  ./build.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+
+OUT=site
+rm -rf "$OUT"
+mkdir -p "$OUT"
+cp -R src/assets "$OUT/assets"
+cp src/_redirects "$OUT/_redirects"
+[ -f src/favicon.svg ] && cp src/favicon.svg "$OUT/favicon.svg"
+[ -f src/CNAME ] && cp src/CNAME "$OUT/CNAME"
+touch "$OUT/.nojekyll"   # tells GitHub Pages to serve files as-is
+
+# Old Squarespace addresses: GitHub Pages can't read _redirects, so make a
+# small page at each old address that forwards visitors (and Google) on.
+grep -v '^#' src/_redirects | while read -r from to _code; do
+  [ -z "$from" ] && continue
+  mkdir -p "$OUT$from"
+  cat > "$OUT$from/index.html" <<EOF
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Moved</title>
+<link rel="canonical" href="https://www.nathaliegribinski.art$to">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=$to">
+<script>location.replace("$to" + location.hash)</script>
+</head><body><p>This page has moved to <a href="$to">$to</a>.</p></body></html>
+EOF
+done
+
+HEAD=$(cat src/layout/head.html)
+HEADER=$(cat src/layout/header.html)
+FOOTER=$(cat src/layout/footer.html)
+YEAR=$(date +%Y)
+
+for page in src/pages/*.html; do
+  name=$(basename "$page" .html)
+  title=$(sed -n 's/^title: //p' "$page" | head -1)
+  description=$(sed -n 's/^description: //p' "$page" | head -1)
+  nav=$(sed -n 's/^nav: //p' "$page" | head -1)
+  body=$(sed '1,/^---$/d' "$page")
+
+  if [ "$name" = "index" ]; then
+    dir="$OUT"; path="/"; target="$OUT/index.html"
+  elif [ "$name" = "404" ]; then
+    dir="$OUT"; path="/404.html"; target="$OUT/404.html"   # GitHub Pages looks for /404.html
+  else
+    rel=${name//--//}
+    dir="$OUT/$rel"; path="/$rel/"; target="$dir/index.html"
+  fi
+  mkdir -p "$dir"
+
+  # Mark the current section in the menu.
+  header=$HEADER
+  if [ -n "$nav" ]; then
+    header=${header//data-nav=\"$nav\"/data-nav=\"$nav\" aria-current=\"page\"}
+  fi
+
+  head=${HEAD//\{\{title\}\}/$title}
+  head=${head//\{\{description\}\}/$description}
+  head=${head//\{\{path\}\}/$path}
+  footer=${FOOTER//\{\{year\}\}/$YEAR}
+
+  {
+    echo '<!doctype html>'
+    echo '<html lang="en" class="no-js">'
+    echo "$head"
+    echo '<body>'
+    echo '<a class="skip-link" href="#main">Skip to content</a>'
+    echo "$header"
+    echo '<main id="main">'
+    echo "$body"
+    echo '</main>'
+    echo "$footer"
+    echo '<script src="/assets/js/main.js" defer></script>'
+    echo '</body>'
+    echo '</html>'
+  } > "$target"
+  echo "built $path"
+done

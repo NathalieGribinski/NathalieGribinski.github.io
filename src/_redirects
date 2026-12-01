@@ -1,0 +1,14 @@
+# Old Squarespace addresses -> new addresses (Netlify / Cloudflare Pages format)
+/home             /                          301
+/paintings-new    /paintings/                301
+/tourlicoulisnew  /paintings/tourlicoulis/   301
+/inner-movement   /paintings/inner-movement/ 301
+/dots             /paintings/dots/           301
+/abstracts        /paintings/abstracts/      301
+/flowers          /paintings/flowers/        301
+/boxesnew         /paintings/boxes/          301
+/paper            /paintings/paper/          301
+/digital-1        /cv/                       301
+/digital-1-1      /shipping/                 301
+/artlessons       /art-lessons/              301
+/cart             /paintings/                301
