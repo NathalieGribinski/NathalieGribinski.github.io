@@ -14,8 +14,8 @@
 
   /* Fonts */
   --font-body: "Jost", Futura, "Century Gothic", system-ui, sans-serif; /* Jost = free Futura look-alike; has a Light weight that Mac Futura lacks */
-  --font-heading: "Josefin Sans", system-ui, sans-serif; /* headings and the name */
-  --font-nav: "Poppins", system-ui, sans-serif;
+  --font-heading: var(--font-body); /* headings and the name: same Futura-style font */
+  --font-nav: var(--font-body);     /* menu, buttons, labels */
 
   /* Spacing */
   --space-1: 0.5rem;
@@ -64,7 +64,7 @@ p { margin: 0 0 var(--space-2); }
 .header-inner {
   /* Full width: the name sits half an inch (48px) from the left edge of the window. */
   padding: var(--space-2) 48px;
-  display: grid; grid-template-columns: auto 1fr auto;
+  display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); /* menu in the true center */
   align-items: center; gap: var(--space-4);
 }
 .site-name {
@@ -75,17 +75,17 @@ p { margin: 0 0 var(--space-2); }
 
 .site-nav ul {
   list-style: none; margin: 0; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: flex-start; /* menu starts right after the name */
+  display: flex; flex-wrap: wrap; justify-content: center;
   gap: 0.25rem 1.25rem;
 }
 .site-nav a {
-  font-family: var(--font-nav); font-size: 0.95rem; font-weight: 400;
+  font-family: var(--font-nav); font-size: 0.95rem; font-weight: 600; /* bold categories */
   text-decoration: none; padding: 0.35rem 0; display: inline-block;
   border-bottom: 1px solid transparent;
 }
 .site-nav a[aria-current="page"] { border-bottom-color: currentColor; }
 
-.social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); }
+.social { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); justify-self: end; }
 .social a { display: grid; place-items: center; width: 44px; height: 44px; }
 .social svg {
   width: 22px; height: 22px; fill: none; stroke: currentColor;
