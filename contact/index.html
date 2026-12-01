@@ -53,17 +53,40 @@
   <div class="banner" aria-hidden="true"><img src="/assets/img/banner.webp" alt="" width="1500" height="122"></div>
 </header>
 <main id="main">
-<section class="page-title">
-  <h1>Contact</h1>
-</section>
+<section class="section contact">
+  <div class="container contact-grid">
+    <div class="contact-intro">
+      <h1>Contact</h1>
+      <p>If my work speaks to you, I would be delighted to hear from you. Whether you are interested in acquiring a painting, discussing a commission, planning an exhibition, or simply starting a conversation, please don’t hesitate to get in touch.</p>
+    </div>
 
-<section class="section">
-  <div class="prose center">
-    <p>If my work speaks to you, I would be delighted to hear from you. Whether you are interested in acquiring a painting, discussing a commission, planning an exhibition, or simply starting a conversation, please don’t hesitate to get in touch.</p>
-    <p><strong>Nathalie Gribinski</strong><br>Based in Chicago</p>
-    <p><a class="button" href="mailto:ngribinski@gmail.com">Email ngribinski@gmail.com</a></p>
-    <p class="todo">A contact form can go here once we choose a form service to replace Squarespace’s.</p>
-    <p><a href="/shipping/">Shipping &amp; Returns</a></p>
+    <div class="contact-side">
+      <img class="contact-photo" src="/assets/img/nathalie-contact.webp" alt="Nathalie Gribinski, with curly dark hair, resting her head on her hand and leaning on one of her colorful abstract paintings, with black and white line art and a red neon light behind her" width="720" height="906">
+      <p class="contact-card">
+        <strong>Nathalie Gribinski</strong><br>
+        Based in Chicago<br>
+        <a href="mailto:ngribinski@gmail.com">ngribinski@gmail.com</a>
+      </p>
+      <p class="contact-shipping"><a href="/shipping/">Shipping &amp; Returns</a></p>
+    </div>
+
+    <!-- To deliver messages straight to your inbox, put a form service address
+         (for example https://formspree.io/f/xxxx) in data-endpoint. Without one,
+         sending opens the visitor's email app with the message filled in. -->
+    <form class="contact-form" data-endpoint="" novalidate>
+      <fieldset class="field-name">
+        <legend>Name <span class="req">(required)</span></legend>
+        <div class="field-row">
+          <label>First name<input type="text" name="first_name" autocomplete="given-name" required></label>
+          <label>Last name<input type="text" name="last_name" autocomplete="family-name" required></label>
+        </div>
+      </fieldset>
+      <label>Email <span class="req">(required)</span><input type="email" name="email" autocomplete="email" required></label>
+      <label>Message <span class="req">(required)</span><textarea name="message" rows="7" required></textarea></label>
+      <p class="form-error" role="alert" hidden>Please fill in every field with a valid email address.</p>
+      <button class="button" type="submit">Send</button>
+      <p class="form-success" role="status" hidden>Thank you! Your message is on its way. I will get back to you soon.</p>
+    </form>
   </div>
 </section>
 </main>

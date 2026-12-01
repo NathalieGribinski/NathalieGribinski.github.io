@@ -231,6 +231,44 @@ main { display: block; }
 .steps li { margin-bottom: var(--space-1); padding-left: 0.3rem; }
 .steps li::marker { color: var(--accent-text); font-weight: 600; }
 
+/* Contact — photo left with details underneath, form right (like the original) */
+.contact-grid {
+  display: grid; gap: var(--space-4) var(--space-5);
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-areas: "intro intro" "side form";
+  align-items: start;
+}
+.contact-intro { grid-area: intro; max-width: 46rem; }
+.contact-intro h1 { margin-bottom: var(--space-3); }
+.contact-side { grid-area: side; }
+.contact-form { grid-area: form; }
+.contact-photo { border-radius: var(--radius); width: 100%; }
+.contact-card { margin-top: var(--space-3); line-height: 1.7; }
+.contact-card strong { font-weight: 600; }
+.contact-shipping a { color: var(--text-muted); font-size: 1rem; }
+@media (max-width: 800px) {
+  .contact-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "form" "side"; }
+  .contact-photo { max-width: 26rem; }
+}
+
+.contact-form { display: grid; gap: var(--space-3); }
+.contact-form fieldset { border: 0; padding: 0; margin: 0; }
+.contact-form legend, .contact-form label { font-family: var(--font-nav); font-size: 0.95rem; display: block; }
+.contact-form legend { margin-bottom: var(--space-1); }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
+.field-row label { font-size: 0.85rem; color: var(--text-muted); }
+.req { color: var(--text-muted); font-size: 0.85rem; }
+.contact-form input, .contact-form textarea {
+  display: block; width: 100%; margin-top: 0.4rem; padding: 0.75rem 0.9rem;
+  background: var(--bg-raised); color: var(--text); border: 1px solid var(--line);
+  border-radius: var(--radius); font: 300 1.05rem var(--font-body);
+}
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 1px; border-color: transparent; }
+.contact-form textarea { resize: vertical; min-height: 10rem; }
+.contact-form .button { justify-self: start; border: 0; cursor: pointer; padding: 0.7rem 2.2rem; }
+.form-error { color: #ff8a80; margin: 0; }
+.form-success { color: var(--accent-text); margin: 0; }
+
 /* Videos */
 .video-grid {
   display: grid; gap: var(--space-4) var(--space-3);
