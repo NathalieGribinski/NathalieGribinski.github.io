@@ -64,7 +64,7 @@ p { margin: 0 0 var(--space-2); }
 .site-header { border-bottom: 1px solid var(--line); }
 .header-inner {
   /* Full width: the name sits half an inch (48px) from the left edge of the window. */
-  padding: var(--space-2) var(--edge);
+  padding: 0.5rem var(--edge) 0.75rem;  /* menu row sits close under the banner */
   display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); /* menu in the true center */
   align-items: center; gap: var(--space-4);
 }
