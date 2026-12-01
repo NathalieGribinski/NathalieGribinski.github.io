@@ -32,6 +32,29 @@ function wireInquiry(link) {
 }
 document.querySelectorAll('.inquire[data-title]').forEach(wireInquiry);
 
+// Contact form. With data-endpoint set (a form service URL) it sends the message there;
+// otherwise it opens the visitor's email app addressed to Nathalie with everything filled in.
+const contactForm = document.querySelector('.contact-form');
+if (contactForm) {
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const err = contactForm.querySelector('.form-error');
+    const ok = contactForm.querySelector('.form-success');
+    if (!contactForm.checkValidity()) { err.hidden = false; contactForm.querySelector(':invalid')?.focus(); return; }
+    err.hidden = true;
+    const data = new FormData(contactForm);
+    const name = `${data.get('first_name')} ${data.get('last_name')}`.trim();
+    const endpoint = contactForm.dataset.endpoint;
+    if (endpoint) {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).catch(() => null);
+      if (res && res.ok) { contactForm.reset(); ok.hidden = false; return; }
+    }
+    const subject = `Message from ${name} (nathaliegribinski.art)`;
+    const body = `${data.get('message')}\n\n${name}\n${data.get('email')}`;
+    location.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+}
+
 // Click a painting to see it larger, with its caption and inquiry button.
 const artImages = document.querySelectorAll('.art-grid .artwork img');
 if (artImages.length) {
