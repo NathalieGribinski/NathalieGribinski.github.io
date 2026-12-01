@@ -39,10 +39,35 @@ if (artImages.length) {
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged painting');
   box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
-    '<div class="lightbox-inner"><img alt=""><div class="lightbox-caption"></div></div>';
+    '<div class="lightbox-inner"><img alt=""><div class="lightbox-thumbs"></div><div class="lightbox-caption"></div></div>';
   document.body.appendChild(box);
   const bigImg = box.querySelector('img');
+  const thumbs = box.querySelector('.lightbox-thumbs');
   const caption = box.querySelector('.lightbox-caption');
+
+  // Extra photos (other views, details) listed in data-gallery="url url ...".
+  const showThumbs = (img, title) => {
+    thumbs.innerHTML = '';
+    const extra = (img.dataset.gallery || '').split(' ').filter(Boolean);
+    thumbs.hidden = extra.length === 0;
+    if (!extra.length) return;
+    [img.getAttribute('src'), ...extra].forEach((src, n) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lightbox-thumb';
+      b.setAttribute('aria-label', n === 0 ? `${title}: main view` : `${title}: photo ${n + 1}`);
+      if (n === 0) b.setAttribute('aria-current', 'true');
+      const t = document.createElement('img');
+      t.src = src; t.alt = ''; t.loading = 'lazy';
+      b.append(t);
+      b.addEventListener('click', () => {
+        bigImg.src = src;
+        thumbs.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
+        b.setAttribute('aria-current', 'true');
+      });
+      thumbs.append(b);
+    });
+  };
   box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner')) box.close(); });
   artImages.forEach((img) => {
@@ -53,6 +78,7 @@ if (artImages.length) {
       bigImg.src = img.src;
       bigImg.alt = img.alt;
       const title = fig.querySelector('.artwork-title')?.textContent || '';
+      showThumbs(img, title);
       const meta = [...fig.querySelectorAll('.artwork-meta')].map((m) => m.textContent).join(' · ');
       caption.innerHTML = '';
       const t = document.createElement('strong'); t.textContent = title; caption.append(t);
