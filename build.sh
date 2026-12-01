@@ -46,6 +46,10 @@ EOF
 done
 
 HEAD=$(cat src/layout/head.html)
+# Version tags: change whenever the file changes, so browsers fetch the new one right away.
+CSS_V=$(cksum < src/assets/css/style.css | cut -d' ' -f1)
+JS_V=$(cksum < src/assets/js/main.js | cut -d' ' -f1)
+HEAD=${HEAD//\/assets\/css\/style.css/\/assets\/css\/style.css?v=$CSS_V}
 HEADER=$(cat src/layout/header.html)
 FOOTER=$(cat src/layout/footer.html)
 YEAR=$(date +%Y)
@@ -89,7 +93,7 @@ for page in src/pages/*.html; do
     echo "$body"
     echo '</main>'
     echo "$footer"
-    echo '<script src="/assets/js/main.js" defer></script>'
+    echo "<script src=\"/assets/js/main.js?v=$JS_V\" defer></script>"
     echo '</body>'
     echo '</html>'
   } > "$target"
