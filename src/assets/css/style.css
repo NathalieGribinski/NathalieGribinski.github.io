@@ -13,7 +13,7 @@
   --on-accent: #1d1c1a;   /* text on orange buttons */
 
   /* Fonts */
-  --font-body: Futura, "Jost", "Century Gothic", system-ui, sans-serif; /* Futura on Mac/iPhone, Jost (free look-alike) elsewhere */
+  --font-body: "Jost", Futura, "Century Gothic", system-ui, sans-serif; /* Jost = free Futura look-alike; has a Light weight that Mac Futura lacks */
   --font-heading: "Josefin Sans", system-ui, sans-serif; /* headings and the name */
   --font-nav: "Poppins", system-ui, sans-serif;
 
@@ -38,8 +38,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-  font-weight: 400;
-  font-size: 1.125rem;
+  font-weight: 300;            /* light */
+  font-size: 1.0625rem;        /* 17px */
   line-height: 1.65;
 }
 img { max-width: 100%; height: auto; display: block; }
@@ -262,7 +262,7 @@ main { display: block; }
 .contact-form input, .contact-form textarea {
   display: block; width: 100%; margin-top: 0.4rem; padding: 0.75rem 0.9rem;
   background: var(--bg-raised); color: var(--text); border: 1px solid var(--line);
-  border-radius: var(--radius); font: 400 1.05rem var(--font-body);
+  border-radius: var(--radius); font: 300 1.05rem var(--font-body);
 }
 .contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--accent-text); outline-offset: 1px; border-color: transparent; }
 .contact-form textarea { resize: vertical; min-height: 10rem; }
