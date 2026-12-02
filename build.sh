@@ -99,3 +99,14 @@ for page in src/pages/*.html; do
   } > "$target"
   echo "built $path"
 done
+
+# Version tags on every picture (from its content), so a changed picture is
+# fetched fresh instead of an old copy saved in visitors' browsers.
+ruby -rdigest -e '
+  out = ARGV[0]; tags = {}
+  tag = ->(u) { tags[u] ||= (f = File.join(out, u); File.exist?(f) ? Digest::MD5.file(f).hexdigest[0, 8] : nil) }
+  Dir[File.join(out, "**", "*.html")].each do |page|
+    s = File.read(page, encoding: "UTF-8")
+    n = s.gsub(%r{(/assets/img/[^"\s?]+\.(?:webp|jpg|gif|png))(?=["\s])}) { (t = tag.($1)) ? "#{$1}?v=#{t}" : $1 }
+    File.write(page, n) if n != s
+  end' "$OUT"
