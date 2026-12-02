@@ -62,7 +62,7 @@ if (artImages.length) {
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged painting');
   box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
-    '<div class="lightbox-inner"><img alt=""><div class="lightbox-thumbs"></div><div class="lightbox-caption"></div></div>';
+    '<div class="lightbox-inner"><div class="lightbox-stage"><img alt=""></div><div class="lightbox-thumbs"></div><div class="lightbox-caption"></div></div>';
   document.body.appendChild(box);
   const bigImg = box.querySelector('img');
   const thumbs = box.querySelector('.lightbox-thumbs');
@@ -84,6 +84,7 @@ if (artImages.length) {
       t.src = src; t.alt = ''; t.loading = 'lazy';
       b.append(t);
       b.addEventListener('click', () => {
+        resetZoom();
         bigImg.src = src;
         thumbs.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
         b.setAttribute('aria-current', 'true');
@@ -91,13 +92,39 @@ if (artImages.length) {
       thumbs.append(b);
     });
   };
+// Second zoom: click (or tap) the enlarged painting to see it twice as big;
+// move the mouse (or drag a finger) to look around; click again to zoom back out.
+const ZOOM = 2.2;
+const stage = box.querySelector('.lightbox-stage');
+bigImg.tabIndex = 0;
+bigImg.setAttribute('role', 'button');
+bigImg.setAttribute('aria-label', 'Zoom in on the painting');
+const aim = (e) => {
+  const r = stage.getBoundingClientRect();
+  const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+  const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
+  bigImg.style.transformOrigin = `${x}% ${y}%`;
+};
+const setZoom = (on, e) => {
+  stage.classList.toggle('is-zoomed', on);
+  bigImg.style.transform = on ? `scale(${ZOOM})` : '';
+  bigImg.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in on the painting');
+  if (on && e && 'clientX' in e) aim(e);
+  if (!on) bigImg.style.transformOrigin = '';
+};
+const resetZoom = () => setZoom(false);
+bigImg.addEventListener('click', (e) => { e.stopPropagation(); setZoom(!stage.classList.contains('is-zoomed'), e); });
+bigImg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoom(!stage.classList.contains('is-zoomed')); } });
+stage.addEventListener('pointermove', (e) => { if (stage.classList.contains('is-zoomed')) aim(e); });
+box.addEventListener('close', resetZoom);
   box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
-  box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner')) box.close(); });
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner') || e.target.classList.contains('lightbox-stage')) box.close(); });
   artImages.forEach((img) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
     const open = () => {
       const fig = img.closest('figure');
+      resetZoom();
       bigImg.src = img.src;
       bigImg.alt = img.alt;
       const title = fig.querySelector('.artwork-title')?.textContent || '';
