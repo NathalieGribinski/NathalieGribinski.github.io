@@ -528,3 +528,6 @@ html { scroll-behavior: smooth; }
   .cv-layout { grid-template-columns: 1fr; gap: var(--space-4); }
   .cv-photo { max-width: 18rem; }  /* phones: text first, portrait after */
 }
+
+/* Taglines under page titles: wide enough not to break awkwardly */
+.lede { max-width: 48rem !important; }
