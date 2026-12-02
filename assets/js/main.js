@@ -108,6 +108,8 @@ if (artImages.length) {
       if (meta) { caption.append(document.createElement('br'), meta); }
       const inquire = fig.querySelector('.inquire');
       if (inquire) { caption.append(document.createElement('br'), inquire.cloneNode(true)); }
+      // Digital illustrations open on their own navy background.
+      box.classList.toggle('lightbox--navy', !!img.closest('#carnival, #monsters'));
       box.showModal();
     };
     img.addEventListener('click', open);
