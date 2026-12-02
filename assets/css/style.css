@@ -656,3 +656,6 @@ html { scroll-behavior: smooth; }
 @media (max-width: 900px) {
   .lightbox-inner { grid-template-rows: auto auto auto; }
 }
+
+/* Menu bar a bit taller */
+.header-inner { padding-top: 1.1rem; padding-bottom: 1.1rem; }
