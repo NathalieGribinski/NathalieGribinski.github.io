@@ -726,3 +726,8 @@ html { scroll-behavior: smooth; }
 @media (max-width: 640px) {
   .series-thumbs--3, .series-thumbs--2 { grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
 }
+
+/* Sub-series palettes 25% bigger */
+.series-thumbs--3 { grid-auto-columns: 108px; }
+.series-thumbs--2 { grid-auto-columns: 168px; }
+@media (max-width: 640px) { .series-thumbs--3, .series-thumbs--2 { grid-auto-columns: minmax(0, 1fr); } }
