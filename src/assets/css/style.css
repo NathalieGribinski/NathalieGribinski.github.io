@@ -742,3 +742,7 @@ html { scroll-behavior: smooth; }
 .series-card-link img { display: block; transform-origin: 50% 50%; }
 .series-card-link img[src*="horse-animals"] { transform: translateY(-1.9%) scale(0.897); }
 .series-card-link img[src*="name-monsters"] { transform: scale(0.81); }
+
+/* Videos: more space between them */
+.video-grid { gap: 72px 56px; }
+@media (max-width: 900px) { .video-grid { gap: 56px 32px; } }
