@@ -706,3 +706,14 @@ html { scroll-behavior: smooth; }
 }
 .tiles--palette .tile:hover .tile-media img { transform: rotate(-4deg) scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .tiles--palette .tile-media img { transition: none; } }
+
+/* Sub-series pictures beside the title: same painter's palette shape */
+.series-thumb { border-radius: 0; overflow: visible; }
+.series-thumb img {
+  border-radius: 0;
+  -webkit-mask: url("/assets/img/palette.svg") center / contain no-repeat;
+          mask: url("/assets/img/palette.svg") center / contain no-repeat;
+  transition: transform 250ms ease;
+}
+.series-thumb:hover img { transform: rotate(-4deg) scale(1.03); }
+@media (prefers-reduced-motion: reduce) { .series-thumb img { transition: none; } }
