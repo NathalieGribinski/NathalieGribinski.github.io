@@ -512,3 +512,19 @@ html { scroll-behavior: smooth; }
 }
 .split-text > h2 { color: var(--accent); }
 .split-text > .subhead { margin-top: 0; }
+
+/* CV: text on the left, portrait on the right starting where the text starts */
+.cv-layout {
+  display: grid; grid-template-columns: minmax(0, 46rem) minmax(16rem, 26rem);
+  gap: var(--space-5); align-items: start;
+}
+.cv-block + .cv-block { margin-top: var(--space-4); }
+.cv-block > h2 { color: var(--accent); }
+.cv-block strong { font-weight: 600; }
+.cv-block em { color: var(--text-muted); }
+.cv-photo { margin: 0; }
+.cv-photo img { width: 100%; border-radius: var(--radius); }
+@media (max-width: 900px) {
+  .cv-layout { grid-template-columns: 1fr; gap: var(--space-4); }
+  .cv-photo { max-width: 18rem; }  /* phones: text first, portrait after */
+}
