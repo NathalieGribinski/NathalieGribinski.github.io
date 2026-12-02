@@ -421,3 +421,11 @@ html { scroll-behavior: smooth; }
 .to-top { background: var(--accent); border-color: var(--accent); color: var(--on-accent); width: 52px; height: 52px; }
 .to-top:hover { background: var(--accent-text); border-color: var(--accent-text); color: var(--on-accent); }
 .to-top svg { width: 24px; height: 24px; stroke-width: 2.4; }
+
+/* Every description sits exactly 24px below its picture */
+:root { --caption-gap: 24px; }
+.art-grid img { object-position: center bottom; }   /* painting rests on the bottom of its square */
+.artwork figcaption,
+.series-card figcaption,
+.video figcaption { margin-top: var(--caption-gap); }
+.tile-label { margin-top: var(--caption-gap); }
