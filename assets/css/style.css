@@ -564,3 +564,8 @@ html { scroll-behavior: smooth; }
   .home-split-grid { grid-template-columns: 1fr; gap: var(--space-4); }
   .home-tiles { max-width: 34rem; }
 }
+
+/* Homepage squares 15% bigger (~262px) and 25px more space from the text (89px) */
+.home-split-grid { grid-template-columns: minmax(0, 40rem) 548px; column-gap: 89px; }
+@media (max-width: 1000px) { .home-split-grid { grid-template-columns: 1fr; } }
+@media (max-width: 1200px) { .home-split-grid { grid-template-columns: 1fr; row-gap: var(--space-4); } .home-tiles { max-width: 548px; } }
