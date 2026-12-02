@@ -717,3 +717,12 @@ html { scroll-behavior: smooth; }
 }
 .series-thumb:hover img { transform: rotate(-4deg) scale(1.03); }
 @media (prefers-reduced-motion: reduce) { .series-thumb img { transition: none; } }
+
+/* Sub-series palettes: half size, all on one line, no stray arrow */
+.series-thumbs--3, .series-thumbs--2 { grid-template-columns: none; grid-auto-flow: column; }
+.series-thumbs--3 { grid-auto-columns: 86px; }
+.series-thumbs--2 { grid-auto-columns: 134px; }
+.series-nav a.series-thumb::after { content: none; }
+@media (max-width: 640px) {
+  .series-thumbs--3, .series-thumbs--2 { grid-template-columns: none; grid-auto-columns: minmax(0, 1fr); }
+}
