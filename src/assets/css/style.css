@@ -802,3 +802,30 @@ html { scroll-behavior: smooth; }
 
 /* Portraits (About, CV, Contact): orange frame */
 .about-portrait, .cv-photo img, .contact-photo { border: 6px solid var(--accent); box-sizing: border-box; }
+
+/* Palettes: paint dabs in the painting's colors instead of tilting */
+.tiles--palette .tile:hover .tile-media img, .series-thumb:hover img { transform: none; }
+.tiles--palette .tile-media, .series-thumb { position: relative; }
+.paint-dabs { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.paint-dab {
+  position: absolute; width: 15%; aspect-ratio: 1 / 1; translate: -50% -50%;
+  background: radial-gradient(circle at 32% 30%, rgba(255,255,255,.55) 0 12%, transparent 30%), var(--dab);
+  box-shadow: 0 2px 3px rgba(0,0,0,.35), inset 0 -2px 3px rgba(0,0,0,.25);
+  transform: scale(0); opacity: 0;
+  transition: transform 260ms cubic-bezier(.3,1.6,.5,1), opacity 160ms ease;
+}
+.tiles--palette .tile:hover .paint-dab, .tiles--palette .tile:focus-visible .paint-dab,
+.series-thumb:hover .paint-dab, .series-thumb:focus-visible .paint-dab,
+.is-painting .paint-dab { transform: scale(1); opacity: 1; }
+.series-thumb .paint-dab { width: 17%; }
+@media (prefers-reduced-motion: reduce) { .paint-dab { transition: none; } }
+/* flatter, paint-like dabs of varied sizes */
+.paint-dab {
+  background: radial-gradient(ellipse 30% 22% at 38% 32%, rgba(255,255,255,.35), transparent 70%), var(--dab);
+  box-shadow: 0 1px 2px rgba(0,0,0,.4), inset -1px -2px 2px rgba(0,0,0,.18);
+  aspect-ratio: 1.25 / 1;
+}
+.paint-dab:nth-child(2n) { width: 12%; aspect-ratio: 1 / 1.15; }
+.paint-dab:nth-child(3n) { width: 17%; }
+.series-thumb .paint-dab { width: 17%; }
+.series-thumb .paint-dab:nth-child(2n) { width: 14%; }
