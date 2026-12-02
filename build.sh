@@ -161,13 +161,13 @@ ruby -e '
   Dir[File.join(out, "**", "*.html")].each do |page|
     s = File.read(page, encoding: "UTF-8")
     n = s.gsub(/<img src="(\/assets\/img\/[^"]+)"([^>]*)>/) do
-      src, rest = $1, $2
+      whole, src, rest = $&, $1, $2   # keep copies: String#sub below resets $& and $1
       if sm.(src) && !rest.include?("data-full")
         g = rest[/data-gallery="([^"]*)"/, 1]
         gsm = g ? %( data-gallery-sm="#{g.split.map { |u| sm.(u) ? u.sub("/assets/img/", "/assets/img/sm/") : u }.join(" ")}") : ""
         %(<img src="#{src.sub("/assets/img/", "/assets/img/sm/")}" data-full="#{src}"#{gsm}#{rest}>)
       else
-        $&
+        whole
       end
     end
     File.write(page, n) if n != s
