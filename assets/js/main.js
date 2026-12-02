@@ -211,6 +211,8 @@ box.addEventListener('close', resetZoom);
       if (desc) {
         const d = document.createElement('div'); d.className = 'lightbox-description'; d.innerHTML = desc.innerHTML; caption.append(d);
       }
+      const price = fig.querySelector('.artwork-price');
+      if (price) { const p = document.createElement('p'); p.className = 'lightbox-price'; p.textContent = price.textContent; caption.append(p); }
       const sold = fig.querySelector('.artwork-sold');
       if (sold) caption.append(sold.cloneNode(true));
       const inquire = fig.querySelector('.inquire');

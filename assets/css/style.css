@@ -891,3 +891,7 @@ html { scroll-behavior: smooth; }
 
 /* Painting titles under each picture: 15% smaller */
 .artwork-title { font-size: 0.85em; }
+
+/* Prices: under the details of each painting that is for sale, and in the enlarged view */
+.artwork-price { display: block; margin-top: 0.35rem; font-family: var(--font-nav); font-weight: 500; letter-spacing: .04em; color: var(--accent-text); }
+.lightbox-price { margin: 0.6rem 0 0; font-family: var(--font-nav); font-weight: 500; font-size: 1.15rem; letter-spacing: .04em; color: var(--accent-text); }
