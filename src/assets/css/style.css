@@ -829,3 +829,35 @@ html { scroll-behavior: smooth; }
 .paint-dab:nth-child(3n) { width: 17%; }
 .series-thumb .paint-dab { width: 17%; }
 .series-thumb .paint-dab:nth-child(2n) { width: 14%; }
+
+/* Palettes: paint running out of the painting (replaces the dabs) */
+.paint-dabs { display: none; }
+.paint-drips { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.paint-drip {
+  position: absolute; height: 0; translate: -50% 0;
+  background-repeat: no-repeat, no-repeat;
+  border-radius: 0 0 999px 999px;
+  transition: height 520ms cubic-bezier(.45,.05,.35,1);
+}
+.paint-drip::after {   /* the round drop at the end of each drip */
+  content: ""; position: absolute; left: 50%; bottom: -1px; translate: -50% 35%;
+  width: 150%; aspect-ratio: 1 / 1.1; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--paint); opacity: 0; transition: opacity 200ms ease 300ms;
+  box-shadow: inset -1px -2px 2px rgba(0,0,0,.2), inset 1px 1px 1px rgba(255,255,255,.25);
+}
+.tiles--palette .tile:hover .paint-drip, .tiles--palette .tile:focus-visible .paint-drip,
+.series-thumb:hover .paint-drip, .series-thumb:focus-visible .paint-drip,
+.is-painting .paint-drip { height: var(--len); }
+.tiles--palette .tile:hover .paint-drip::after, .tiles--palette .tile:focus-visible .paint-drip::after,
+.series-thumb:hover .paint-drip::after, .series-thumb:focus-visible .paint-drip::after,
+.is-painting .paint-drip::after { opacity: 1; }
+.tiles--palette .tile-label { position: relative; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .paint-drip, .paint-drip::after { transition: none; } }
+/* drips: thinner streams with a small teardrop, not balls */
+.paint-drip { border-radius: 0 0 40% 40% / 0 0 12px 12px; }
+.paint-drip::after { width: 135%; aspect-ratio: 1 / 1.35; translate: -50% 30%; border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%; box-shadow: inset -1px -1px 1px rgba(0,0,0,.18); }
+/* drips: the painting itself running down, ending in a small attached drop */
+.paint-drip { background-repeat: no-repeat; border-radius: 0 0 999px 999px; box-shadow: inset -2px 0 3px rgba(0,0,0,.18), inset 2px 0 2px rgba(255,255,255,.12); }
+.paint-drip::after { width: 118%; aspect-ratio: 1 / 1.2; translate: -50% 22%; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; box-shadow: inset -1px -2px 2px rgba(0,0,0,.22), inset 1px 1px 1px rgba(255,255,255,.2); transition-delay: 380ms; }
+.tiles--palette .tile-label { margin-top: 1.4rem; }
+.tiles--palette .tile-label { margin-top: 2.2rem; }
