@@ -687,3 +687,11 @@ html { scroll-behavior: smooth; }
   .lightbox-inner { padding-left: var(--space-2); }
   .lightbox-stage img { max-width: 100%; }
 }
+
+/* Enlarged view arrows: smaller orange circle, white arrow, clear of the scrollbar */
+.lightbox-prev, .lightbox-next { width: 40px; height: 40px; color: #fff; }
+.lightbox-prev:hover, .lightbox-next:hover { color: #fff; }
+.lightbox-prev svg, .lightbox-next svg { width: 20px; height: 20px; stroke-width: 2.4; }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 28px; }
+@media (max-width: 900px) { .lightbox-prev, .lightbox-next { width: 40px; height: 40px; } }
