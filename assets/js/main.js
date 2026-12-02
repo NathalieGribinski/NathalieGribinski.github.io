@@ -170,62 +170,64 @@ box.addEventListener('close', resetZoom);
   });
 }
 
-// Palettes: point at (or tap) a palette and little dabs of paint appear on it,
-// in the colors of the painting it shows.
+// Palettes: point at (or tap) a palette and its paint runs out of it in drips,
+// carrying the painting's own texture and colors.
 const palettes = document.querySelectorAll('.tiles--palette .tile, .series-thumb');
 if (palettes.length) {
-  // Spots on the palette (in % of its box), like paint squeezed around the rim.
-  const SPOTS = [[34, 18], [55, 12], [74, 19], [86, 36], [88, 57], [78, 76], [59, 86]];
-  const SHAPES = ['58% 42% 55% 45% / 52% 60% 40% 48%', '45% 55% 40% 60% / 60% 45% 55% 40%',
-    '62% 38% 50% 50% / 45% 55% 45% 55%', '50% 50% 62% 38% / 55% 40% 60% 45%'];
+  // Where drips leave the palette (x %, y % of the box, along its lower edge), their width and length (% of box).
+  const DRIPS = [[37, 86, 6, 6], [46, 94, 8, 12], [55, 95, 5, 7], [64, 93, 9, 15], [74, 88, 5.5, 8], [83, 79, 7.5, 11], [90, 66, 4.5, 6]];
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canvas = document.createElement('canvas'); canvas.width = canvas.height = 100;
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
-  // The most vivid, distinct colors of a picture.
-  const colorsOf = (img) => {
-    const c = document.createElement('canvas'); c.width = c.height = 32;
-    const x = c.getContext('2d', { willReadFrequently: true });
-    x.drawImage(img, 0, 0, 32, 32);
-    const d = x.getImageData(0, 0, 32, 32).data; const all = [];
-    for (let i = 0; i < d.length; i += 4) {
-      const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
-      const max = Math.max(r, g, b), min = Math.min(r, g, b);
-      all.push({ r, g, b, s: (max - min) * (max / 255) });
-    }
-    all.sort((a, b) => b.s - a.s);
-    const picked = [];
-    for (const p of all) {
-      if (picked.every((q) => Math.abs(q.r - p.r) + Math.abs(q.g - p.g) + Math.abs(q.b - p.b) > 110)) picked.push(p);
-      if (picked.length === SPOTS.length) break;
-    }
-    while (picked.length < SPOTS.length) picked.push(picked[picked.length % Math.max(1, picked.length)] || { r: 234, g: 95, b: 26 });
-    return picked.map((p) => `rgb(${p.r},${p.g},${p.b})`);
-  };
-
-  const addDabs = (link) => {
+  const build = (link) => {
     const img = link.querySelector('img');
     const box = link.querySelector('.tile-media') || link;
-    if (!img || box.querySelector('.paint-dabs')) return;
-    const make = () => {
-      let colors; try { colors = colorsOf(img); } catch (e) { return; }
-      const wrap = document.createElement('span'); wrap.className = 'paint-dabs'; wrap.setAttribute('aria-hidden', 'true');
-      SPOTS.forEach(([left, top], n) => {
-        const dab = document.createElement('span'); dab.className = 'paint-dab';
-        dab.style.cssText = `left:${left}%;top:${top}%;--dab:${colors[n]};border-radius:${SHAPES[n % SHAPES.length]};transition-delay:${n * 45}ms`;
-        wrap.append(dab);
+    if (!img || box.querySelector('.paint-drips')) return;
+    // Color of the painting just above each drip, so the drip keeps the painting's paint.
+    let colorAt = () => 'var(--accent)';
+    try {
+      ctx.clearRect(0, 0, 100, 100);
+      const iw = img.naturalWidth, ih = img.naturalHeight, s = Math.max(100 / iw, 100 / ih);  // same crop as object-fit: cover
+      ctx.drawImage(img, (100 - iw * s) / 2, (100 - ih * s) / 2, iw * s, ih * s);
+      colorAt = (x, y) => {
+        const d = ctx.getImageData(Math.min(99, Math.max(0, x - 2)), Math.min(96, Math.max(0, y + 1)), 4, 4).data;
+        let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+        return `rgb(${Math.round(r / 16)},${Math.round(g / 16)},${Math.round(b / 16)})`;  // average of 16 pixels
+      };
+    } catch (e) { /* keep orange */ }
+    const wrap = document.createElement('span'); wrap.className = 'paint-drips'; wrap.setAttribute('aria-hidden', 'true');
+    DRIPS.forEach(([x, y, w, len], n) => {
+      const drip = document.createElement('span'); drip.className = 'paint-drip';
+      drip.style.cssText = `left:${x}%;top:${y - 9}%;width:${w}%;--len:${len + 9}%;--paint:${colorAt(x, y)};--x:${x};--top:${y - 9};--len-n:${len + 9};transition-delay:${n * 55}ms`;
+      drip.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+      wrap.append(drip);
+    });
+    box.append(wrap);
+    const size = () => {  // the painting's texture lines up with the palette above it
+      const W = box.clientWidth, H = box.clientHeight;
+      wrap.querySelectorAll('.paint-drip').forEach((d) => {
+        // The drip is the painting below where it leaves, stretched downward: the paint looks smeared as it runs.
+        const x = parseFloat(d.style.getPropertyValue('--x'));
+        const top = parseFloat(d.style.getPropertyValue('--top')), len = parseFloat(d.style.getPropertyValue('--len-n'));
+        const k = Math.max(1, len / (100 - top));
+        d.style.backgroundSize = `${W}px ${H * k}px`;
+        d.style.backgroundPosition = `${-(x / 100) * W + d.offsetWidth / 2}px ${-(top / 100) * H * k}px`;
       });
-      box.append(wrap);
     };
-    if (img.complete && img.naturalWidth) make(); else img.addEventListener('load', make, { once: true });
+    size(); window.addEventListener('resize', size);
   };
+
   palettes.forEach((link) => {
-    addDabs(link);
-    // A tap or click shows the paint for a moment, then opens the page.
+    const img = link.querySelector('img');
+    if (img && img.complete && img.naturalWidth) build(link); else if (img) img.addEventListener('load', () => build(link), { once: true });
+    // A tap or click lets the paint run for a moment, then opens the page.
     link.addEventListener('click', (e) => {
       if (reduced || e.metaKey || e.ctrlKey || e.shiftKey || link.dataset.go === '1') { delete link.dataset.go; return; }
       e.preventDefault();
       link.classList.add('is-painting');
-      setTimeout(() => { link.dataset.go = '1'; link.click(); }, 420);
-      setTimeout(() => link.classList.remove('is-painting'), 1500);
+      setTimeout(() => { link.dataset.go = '1'; link.click(); }, 550);
+      setTimeout(() => link.classList.remove('is-painting'), 1600);
     });
   });
 }
