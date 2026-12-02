@@ -792,3 +792,10 @@ html { scroll-behavior: smooth; }
   .about-intro { grid-template-columns: minmax(16rem, 24rem) minmax(0, 46rem); gap: var(--space-5); }
   .about-portrait { width: 100%; height: auto; }
 }
+
+/* Contact: smaller, square photo */
+.contact-photo { aspect-ratio: 1 / 1; height: auto; object-fit: cover; object-position: 50% 45%; }
+@media (min-width: 901px) {
+  .contact-grid { grid-template-columns: minmax(16rem, 24rem) minmax(0, 46rem); }
+}
+@media (max-width: 900px) { .contact-photo { max-width: 20rem; } }
