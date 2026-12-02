@@ -439,3 +439,33 @@ html { scroll-behavior: smooth; }
 /* 30px of space under each painting's Inquire button (or Sold label) */
 .artwork figcaption { padding-bottom: 30px; }
 .artwork .inquire, .artwork .artwork-sold { margin-bottom: 0; }
+
+/* Enlarged view: painting (and thumbnails) on the left, title / details / description on the right */
+.lightbox-inner {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 22rem);
+  grid-template-rows: minmax(0, 1fr);
+  gap: var(--space-4); align-items: center; justify-items: stretch;
+  padding: var(--space-4) calc(var(--edge) + 24px) var(--space-4) var(--edge);
+}
+.lightbox-main {
+  height: 100%; min-height: 0; display: grid;
+  grid-template-rows: minmax(0, 1fr) auto; place-items: center;
+}
+.lightbox-caption {
+  text-align: left; margin: 0; align-self: center;
+  max-height: 100%; overflow-y: auto;
+}
+.lightbox-title { color: var(--accent); font-size: 1.6rem; margin: 0 0 var(--space-2); }
+.lightbox-meta { color: var(--text-muted); font-size: 0.95rem; margin: 0 0 0.2rem; }
+.lightbox-description { margin-top: var(--space-3); line-height: 1.6; }
+.lightbox-description p { margin: 0 0 var(--space-2); }
+.lightbox-caption .inquire { margin: var(--space-3) 0 0; }
+.lightbox-caption .artwork-sold { margin-top: var(--space-3); }
+@media (max-width: 900px) {
+  .lightbox-inner {
+    grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto;
+    padding: var(--space-4) var(--space-2) var(--space-2); gap: var(--space-2);
+  }
+  .lightbox-caption { max-height: 38vh; text-align: center; }
+  .lightbox-caption .inquire { margin-top: var(--space-2); }
+}
