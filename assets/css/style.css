@@ -547,3 +547,7 @@ html { scroll-behavior: smooth; }
 
 /* Commissions: 50px between the text and "Examples of Past Work" */
 .examples-title { margin-top: 50px; }
+
+/* Homepage tagline on one line (wraps only on narrow phones) */
+.hero .tagline { max-width: none; }
+@media (min-width: 700px) { .hero .tagline { white-space: nowrap; } }
