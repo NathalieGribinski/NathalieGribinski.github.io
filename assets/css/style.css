@@ -10,7 +10,7 @@
   --text-muted: #c9c5bd;  /* secondary text */
   --accent: #ea5f1a;      /* signature orange: name, large headings, buttons */
   --accent-text: #f2803f; /* lighter orange for small text on dark (passes contrast) */
-  --on-accent: #1d1c1a;   /* text on orange buttons */
+  --on-accent: #ffffff;   /* text on orange buttons: white */
 
   /* Fonts */
   --font-body: "Jost", Futura, "Century Gothic", system-ui, sans-serif; /* Jost = free Futura look-alike; has a Light weight that Mac Futura lacks */
@@ -752,3 +752,37 @@ html { scroll-behavior: smooth; }
   .cv-layout { grid-template-columns: minmax(16rem, 24rem) minmax(0, 46rem); }
   .cv-photo { order: -1; position: sticky; top: var(--space-4); }
 }
+
+/* CV on phones: portrait first, then the text */
+@media (max-width: 900px) {
+  .cv-photo { order: -1; max-width: 20rem; }
+}
+
+/* About on phones: keep everything inside the screen */
+@media (max-width: 800px) {
+  .about-intro { grid-template-columns: minmax(0, 1fr); }
+  .about-portrait { width: 100%; height: auto; }
+}
+
+/* iPhone polish */
+@media (max-width: 640px) {
+  .page-title + .section { padding-top: var(--space-2); }           /* no big empty gap under page titles */
+  .tiles--palette { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }  /* palettes two by two */
+  .tiles--palette .tile-label { font-size: 0.8rem; margin-top: 12px; }
+  .series-thumbs--3, .series-thumbs--2 { grid-auto-flow: row; grid-auto-columns: auto; gap: 12px; }
+  .series-thumbs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }  /* Tourlicoulis: 2 rows of 3 */
+  .series-thumbs--2 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .series-nav { width: 100%; }
+}
+@media (max-width: 640px) {
+  .page-title + .content-section { padding-top: var(--space-2) !important; }
+  .content-section .content > h2:first-child, .digital-text > :first-child { margin-top: 0; }
+}
+
+/* Orange buttons: white text; on hover the orange gets a little darker (not lighter) so the white stays readable */
+:root { --accent-dark: #c94e10; }
+.button:hover, .to-top:hover, .section-top:hover, .video-link:hover .video-link-label,
+.lightbox-prev:hover, .lightbox-next:hover {
+  background: var(--accent-dark); border-color: var(--accent-dark); color: #fff;
+}
+.inquire:hover { color: #fff; }
