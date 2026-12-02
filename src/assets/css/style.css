@@ -295,7 +295,7 @@ main { display: block; }
 
 /* Artwork with inquiry button */
 .artwork { margin: 0; }
-.artwork figcaption { margin-top: var(--space-1); line-height: 1.4; }
+.artwork figcaption { margin-top: var(--space-1); line-height: 1.4; text-align: center; }  /* descriptions centered under each painting */
 .artwork-title { font-weight: 400; display: block; margin-bottom: 0.2rem; }
 .artwork-meta { color: var(--text-muted); font-size: 0.9rem; display: block; }
 .artwork-sold {
