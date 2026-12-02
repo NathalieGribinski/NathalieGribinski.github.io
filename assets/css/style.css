@@ -497,3 +497,18 @@ html { scroll-behavior: smooth; }
 
 /* Thin line under the menu */
 .site-header { border-bottom: 1px solid var(--line); }
+
+/* Text on the left, pictures on the right (Art Lessons) */
+.split {
+  display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr);
+  gap: var(--space-5); align-items: start;
+}
+.split-text > :last-child { margin-bottom: 0; }
+.split-media { display: grid; gap: var(--space-3); max-width: 30rem; }
+.split-media--pair { grid-template-columns: 1fr 1fr; max-width: 40rem; }
+.split-media .content-image { margin: 0; max-width: none; }
+@media (max-width: 900px) {
+  .split { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+.split-text > h2 { color: var(--accent); }
+.split-text > .subhead { margin-top: 0; }
