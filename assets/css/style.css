@@ -435,3 +435,7 @@ html { scroll-behavior: smooth; }
 .tiles--four { gap: 64px 48px; }
 @media (max-width: 900px) { .tiles--four { gap: 48px 24px; } }
 @media (max-width: 600px) { .art-grid, .tiles { gap: 48px 20px; } }
+
+/* 30px of space under each painting's Inquire button (or Sold label) */
+.artwork figcaption { padding-bottom: 30px; }
+.artwork .inquire, .artwork .artwork-sold { margin-bottom: 0; }
