@@ -62,6 +62,7 @@ if (artImages.length) {
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged painting');
   box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
+    '<button class="lightbox-prev" type="button" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
     '<button class="lightbox-next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
     '<div class="lightbox-inner">' +
       '<div class="lightbox-main"><div class="lightbox-stage"><img alt=""></div><div class="lightbox-thumbs"></div></div>' +
@@ -127,8 +128,13 @@ box.addEventListener('close', resetZoom);
   const opens = [];
   let current = 0;
   const showNext = () => opens[(current + 1) % opens.length]();
+  const showPrev = () => opens[(current - 1 + opens.length) % opens.length]();
   box.querySelector('.lightbox-next').addEventListener('click', showNext);
-  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); } });
+  box.querySelector('.lightbox-prev').addEventListener('click', showPrev);
+  box.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); showPrev(); }
+  });
   artImages.forEach((img, i) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
