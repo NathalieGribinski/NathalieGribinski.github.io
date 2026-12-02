@@ -62,6 +62,7 @@ if (artImages.length) {
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged painting');
   box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
+    '<button class="lightbox-next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
     '<div class="lightbox-inner">' +
       '<div class="lightbox-main"><div class="lightbox-stage"><img alt=""></div><div class="lightbox-thumbs"></div></div>' +
       '<div class="lightbox-caption"></div>' +   // title, details and description, on the right
@@ -122,7 +123,13 @@ stage.addEventListener('pointermove', (e) => { if (stage.classList.contains('is-
 box.addEventListener('close', resetZoom);
   box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner') || e.target.classList.contains('lightbox-stage') || e.target.classList.contains('lightbox-main')) box.close(); });
-  artImages.forEach((img) => {
+  // Orange arrow on the right (or the → key): next painting on this page.
+  const opens = [];
+  let current = 0;
+  const showNext = () => opens[(current + 1) % opens.length]();
+  box.querySelector('.lightbox-next').addEventListener('click', showNext);
+  box.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); } });
+  artImages.forEach((img, i) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
     const open = () => {
@@ -148,8 +155,10 @@ box.addEventListener('close', resetZoom);
       if (inquire) caption.append(inquire.cloneNode(true));
       // Digital illustrations open on their own navy background.
       box.classList.toggle('lightbox--navy', !!img.closest('#carnival, #monsters'));
-      box.showModal();
+      if (!box.open) box.showModal();
+      current = i;
     };
+    opens.push(open);
     img.addEventListener('click', open);
     img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
