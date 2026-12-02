@@ -169,3 +169,63 @@ box.addEventListener('close', resetZoom);
     img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
 }
+
+// Palettes: point at (or tap) a palette and little dabs of paint appear on it,
+// in the colors of the painting it shows.
+const palettes = document.querySelectorAll('.tiles--palette .tile, .series-thumb');
+if (palettes.length) {
+  // Spots on the palette (in % of its box), like paint squeezed around the rim.
+  const SPOTS = [[34, 18], [55, 12], [74, 19], [86, 36], [88, 57], [78, 76], [59, 86]];
+  const SHAPES = ['58% 42% 55% 45% / 52% 60% 40% 48%', '45% 55% 40% 60% / 60% 45% 55% 40%',
+    '62% 38% 50% 50% / 45% 55% 45% 55%', '50% 50% 62% 38% / 55% 40% 60% 45%'];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The most vivid, distinct colors of a picture.
+  const colorsOf = (img) => {
+    const c = document.createElement('canvas'); c.width = c.height = 32;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(img, 0, 0, 32, 32);
+    const d = x.getImageData(0, 0, 32, 32).data; const all = [];
+    for (let i = 0; i < d.length; i += 4) {
+      const [r, g, b] = [d[i], d[i + 1], d[i + 2]];
+      const max = Math.max(r, g, b), min = Math.min(r, g, b);
+      all.push({ r, g, b, s: (max - min) * (max / 255) });
+    }
+    all.sort((a, b) => b.s - a.s);
+    const picked = [];
+    for (const p of all) {
+      if (picked.every((q) => Math.abs(q.r - p.r) + Math.abs(q.g - p.g) + Math.abs(q.b - p.b) > 110)) picked.push(p);
+      if (picked.length === SPOTS.length) break;
+    }
+    while (picked.length < SPOTS.length) picked.push(picked[picked.length % Math.max(1, picked.length)] || { r: 234, g: 95, b: 26 });
+    return picked.map((p) => `rgb(${p.r},${p.g},${p.b})`);
+  };
+
+  const addDabs = (link) => {
+    const img = link.querySelector('img');
+    const box = link.querySelector('.tile-media') || link;
+    if (!img || box.querySelector('.paint-dabs')) return;
+    const make = () => {
+      let colors; try { colors = colorsOf(img); } catch (e) { return; }
+      const wrap = document.createElement('span'); wrap.className = 'paint-dabs'; wrap.setAttribute('aria-hidden', 'true');
+      SPOTS.forEach(([left, top], n) => {
+        const dab = document.createElement('span'); dab.className = 'paint-dab';
+        dab.style.cssText = `left:${left}%;top:${top}%;--dab:${colors[n]};border-radius:${SHAPES[n % SHAPES.length]};transition-delay:${n * 45}ms`;
+        wrap.append(dab);
+      });
+      box.append(wrap);
+    };
+    if (img.complete && img.naturalWidth) make(); else img.addEventListener('load', make, { once: true });
+  };
+  palettes.forEach((link) => {
+    addDabs(link);
+    // A tap or click shows the paint for a moment, then opens the page.
+    link.addEventListener('click', (e) => {
+      if (reduced || e.metaKey || e.ctrlKey || e.shiftKey || link.dataset.go === '1') { delete link.dataset.go; return; }
+      e.preventDefault();
+      link.classList.add('is-painting');
+      setTimeout(() => { link.dataset.go = '1'; link.click(); }, 420);
+      setTimeout(() => link.classList.remove('is-painting'), 1500);
+    });
+  });
+}
