@@ -888,3 +888,6 @@ html { scroll-behavior: smooth; }
 .inquiry h2 { margin: 0; font-size: 1.5rem; color: var(--accent-text); }
 .inquiry-form textarea { min-height: 7rem; }
 @media (max-width: 640px) { .inquiry { padding: 1.5rem 1.25rem; } }
+
+/* Painting titles under each picture: 15% smaller */
+.artwork-title { font-size: 0.85em; }
