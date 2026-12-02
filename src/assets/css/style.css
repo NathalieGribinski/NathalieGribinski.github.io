@@ -416,3 +416,8 @@ html { scroll-behavior: smooth; }
 .lightbox-stage img { cursor: zoom-in; transition: transform 250ms ease; }
 .lightbox-stage.is-zoomed img { cursor: zoom-out; touch-action: none; }
 @media (prefers-reduced-motion: reduce) { .lightbox-stage img { transition: none; } }
+
+/* Back-to-top arrow: solid orange so it's easy to spot */
+.to-top { background: var(--accent); border-color: var(--accent); color: var(--on-accent); width: 52px; height: 52px; }
+.to-top:hover { background: var(--accent-text); border-color: var(--accent-text); color: var(--on-accent); }
+.to-top svg { width: 24px; height: 24px; stroke-width: 2.4; }
