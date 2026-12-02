@@ -77,16 +77,19 @@ if (artImages.length) {
   const showThumbs = (img, title) => {
     thumbs.innerHTML = '';
     const extra = (img.dataset.gallery || '').split(' ').filter(Boolean);
+    const extraSm = (img.dataset.gallerySm || '').split(' ').filter(Boolean);
     thumbs.hidden = extra.length === 0;
     if (!extra.length) return;
-    [img.getAttribute('src'), ...extra].forEach((src, n) => {
+    // Small pictures in the strip use the light copies; clicking one shows the full-quality original.
+    const smalls = [img.getAttribute('src'), ...extra.map((u, k) => extraSm[k] || u)];
+    [img.dataset.full || img.getAttribute('src'), ...extra].forEach((src, n) => {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'lightbox-thumb';
       b.setAttribute('aria-label', n === 0 ? `${title}: main view` : `${title}: photo ${n + 1}`);
       if (n === 0) b.setAttribute('aria-current', 'true');
       const t = document.createElement('img');
-      t.src = src; t.alt = ''; t.loading = 'lazy';
+      t.src = smalls[n]; t.alt = ''; t.loading = 'lazy';
       b.append(t);
       b.addEventListener('click', () => {
         resetZoom();
@@ -141,7 +144,7 @@ box.addEventListener('close', resetZoom);
     const open = () => {
       const fig = img.closest('figure');
       resetZoom();
-      bigImg.src = img.src;
+      bigImg.src = img.dataset.full || img.src;
       bigImg.alt = img.alt;
       const title = fig.querySelector('.artwork-title')?.textContent || '';
       showThumbs(img, title);

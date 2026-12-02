@@ -23,6 +23,7 @@ OUT=site
 rm -rf "$OUT"
 mkdir -p "$OUT"
 cp -R src/assets "$OUT/assets"
+rm -rf "$OUT/assets/img/_sheets"   # contact sheets used only while building the site, never shown
 cp src/_redirects "$OUT/_redirects"
 [ -f src/favicon.svg ] && cp src/favicon.svg "$OUT/favicon.svg"
 [ -f src/CNAME ] && cp src/CNAME "$OUT/CNAME"
@@ -99,6 +100,26 @@ for page in src/pages/*.html; do
   } > "$target"
   echo "built $path"
 done
+
+# Grids show light copies (assets/img/sm/, shortest side 600px); the enlarged
+# view still opens the full-quality original (data-full / data-gallery).
+ruby -e '
+  out = ARGV[0]
+  sm = ->(u) { File.exist?(File.join(out, u.sub("/assets/img/", "/assets/img/sm/"))) }
+  Dir[File.join(out, "**", "*.html")].each do |page|
+    s = File.read(page, encoding: "UTF-8")
+    n = s.gsub(/<img src="(\/assets\/img\/[^"]+)"([^>]*)>/) do
+      src, rest = $1, $2
+      if sm.(src) && !rest.include?("data-full")
+        g = rest[/data-gallery="([^"]*)"/, 1]
+        gsm = g ? %( data-gallery-sm="#{g.split.map { |u| sm.(u) ? u.sub("/assets/img/", "/assets/img/sm/") : u }.join(" ")}") : ""
+        %(<img src="#{src.sub("/assets/img/", "/assets/img/sm/")}" data-full="#{src}"#{gsm}#{rest}>)
+      else
+        $&
+      end
+    end
+    File.write(page, n) if n != s
+  end' "$OUT"
 
 # Version tags on every picture (from its content), so a changed picture is
 # fetched fresh instead of an old copy saved in visitors' browsers.
