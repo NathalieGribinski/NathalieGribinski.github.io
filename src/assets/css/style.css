@@ -638,3 +638,14 @@ html { scroll-behavior: smooth; }
   .series-nav { justify-self: stretch; }
   .series-thumbs--3, .series-thumbs--2 { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* Sub-series pictures: true squares filled edge to edge, equal spacing, no gray box behind */
+.series-nav { background: none; border: 0; padding: 0; border-radius: 0; }
+.series-thumbs { gap: 12px; }
+.series-thumb { position: relative; aspect-ratio: 1 / 1; background: none; }
+.series-thumb img {
+  position: absolute; inset: 0; width: 100%; height: 100%; max-width: none;
+  object-fit: cover; display: block;
+}
+.series-nav { width: max-content; }
+@media (max-width: 640px) { .series-nav { width: auto; } }
