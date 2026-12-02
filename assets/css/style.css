@@ -61,7 +61,7 @@ p { margin: 0 0 var(--space-2); }
 .skip-link:focus { top: var(--space-1); }
 
 /* Header */
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header { }  /* no line under the header */
 .header-inner {
   /* Full width: the name sits half an inch (48px) from the left edge of the window. */
   padding: 0.5rem var(--edge) 0.75rem;  /* menu row sits close under the banner */
@@ -134,11 +134,12 @@ main { display: block; }
 .prose.statement { margin: 0 auto; } /* homepage statement stays centered */
 .center { text-align: center; }
 
-.page-title { padding: var(--space-5) var(--edge) var(--space-3); text-align: left; }
+.page-title { padding: var(--space-3) var(--edge) var(--space-3); text-align: left; }  /* orange title close to the menu */
+.section.contact { padding-top: var(--space-3); }
 .page-title p { color: var(--text-muted); max-width: var(--measure); margin: 0; }
 
 /* Home */
-.hero { text-align: center; padding: var(--space-5) var(--edge) var(--space-4); }
+.hero { text-align: center; padding: var(--space-4) var(--edge) var(--space-4); }
 .hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: var(--space-3); }
 .hero .tagline { font-size: clamp(1.4rem, 3.5vw, 2rem); max-width: 34ch; margin: 0 auto; }
 .pull-quote {
@@ -200,7 +201,7 @@ main { display: block; }
 .eyebrow a:hover { color: var(--accent-text); }
 .page-title p:not(.eyebrow) { text-align: left; margin-bottom: var(--space-2); }
 .page-title h1 + p:not(.eyebrow) { margin-top: var(--space-2); }
-.series-section { border-top: 1px solid var(--line); padding-top: var(--space-5) !important; }
+.series-section { padding-top: var(--space-5) !important; }
 .series-section h2 { color: var(--accent); margin-bottom: var(--space-1); }
 .series-dates {
   font-family: var(--font-nav); font-size: 0.9rem; letter-spacing: 0.08em;
@@ -218,7 +219,7 @@ main { display: block; }
 
 /* Text pages (Corporate, Commissions, CV, Art Lessons, Shipping) */
 .lede { font-size: 1.3rem; color: var(--text); max-width: 36ch !important; }
-.content-section { border-top: 1px solid var(--line); padding-top: var(--space-5) !important; }
+.content-section { padding-top: var(--space-4) !important; }
 .content > h2, .content > p, .content > ol, .content > .subhead { max-width: var(--measure); }
 .content > h2 { color: var(--accent); }
 .subhead {
