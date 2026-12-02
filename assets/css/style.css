@@ -670,3 +670,20 @@ html { scroll-behavior: smooth; }
 .lightbox-next:hover { background: var(--accent-text); border-color: var(--accent-text); }
 .lightbox-next svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 900px) { .lightbox-next { top: auto; bottom: 16px; transform: none; width: 46px; height: 46px; } }
+
+/* Enlarged view: matching orange "previous painting" arrow on the left */
+.lightbox-prev {
+  position: absolute; left: 12px; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 52px; height: 52px; border-radius: 50%; border: 1px solid var(--accent);
+  background: var(--accent); color: var(--on-accent); cursor: pointer;
+  display: grid; place-items: center; padding: 0;
+}
+.lightbox-prev:hover { background: var(--accent-text); border-color: var(--accent-text); }
+.lightbox-prev svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.lightbox-inner { padding-left: calc(var(--edge) + 24px); }   /* keep the picture clear of the left arrow */
+.lightbox-stage img { max-width: calc(100vw - 20rem - 40px - 2 * var(--edge) - 48px); }
+@media (max-width: 900px) {
+  .lightbox-prev { top: auto; bottom: 16px; transform: none; width: 46px; height: 46px; }
+  .lightbox-inner { padding-left: var(--space-2); }
+  .lightbox-stage img { max-width: 100%; }
+}
