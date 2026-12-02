@@ -191,6 +191,17 @@ box.addEventListener('close', resetZoom);
     if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); showPrev(); }
   });
+  // On phones the orange arrows sit on either side of the painting's title.
+  const phone = window.matchMedia('(max-width: 900px)');
+  const arrows = [box.querySelector('.lightbox-prev'), box.querySelector('.lightbox-next')];
+  const placeArrows = () => {
+    const title = caption.querySelector('.lightbox-title');
+    if (!phone.matches || !title || !box.open) { arrows.forEach((a) => { a.style.top = ''; }); return; }
+    const y = title.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + title.offsetHeight / 2;
+    arrows.forEach((a) => { a.style.top = `${y}px`; });
+  };
+  bigImg.addEventListener('load', placeArrows);
+  window.addEventListener('resize', placeArrows);
   artImages.forEach((img, i) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
@@ -221,6 +232,7 @@ box.addEventListener('close', resetZoom);
       box.classList.toggle('lightbox--navy', !!img.closest('#carnival, #monsters'));
       if (!box.open) box.showModal();
       current = i;
+      placeArrows();
     };
     opens.push(open);
     img.addEventListener('click', open);

@@ -908,3 +908,12 @@ html { scroll-behavior: smooth; }
   .lightbox-thumbs { margin-top: 18px; gap: 8px; }
   .lightbox-thumb { width: 48px; height: 48px; }
 }
+
+/* Phones: smaller orange arrows, level with the painting's title (placed by main.js) */
+@media (max-width: 900px) {
+  .lightbox-prev, .lightbox-next { width: 32px; height: 32px; bottom: auto; transform: translateY(-50%); }
+  .lightbox-prev svg, .lightbox-next svg { width: 16px; height: 16px; }
+  .lightbox-prev { left: 14px; }
+  .lightbox-next { right: 14px; }
+  .lightbox-title { padding: 0 40px; }   /* long titles never run under the arrows */
+}
