@@ -551,3 +551,16 @@ html { scroll-behavior: smooth; }
 /* Homepage tagline on one line (wraps only on narrow phones) */
 .hero .tagline { max-width: none; }
 @media (min-width: 700px) { .hero .tagline { white-space: nowrap; } }
+
+/* Homepage: statement on the left, the four blocks as a 2 × 2 square on the right */
+.home-split { padding-top: var(--space-3); }
+.home-split-grid {
+  display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 30rem);
+  gap: var(--space-5); align-items: start;
+}
+.home-split .statement { margin: 0; }
+.home-tiles { grid-template-columns: repeat(2, 1fr) !important; gap: 32px 24px !important; }
+@media (max-width: 1000px) {
+  .home-split-grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .home-tiles { max-width: 34rem; }
+}
