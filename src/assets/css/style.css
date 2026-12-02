@@ -929,3 +929,11 @@ html { scroll-behavior: smooth; }
   .lightbox-caption .inquire { margin-top: 0.7rem; }
   .lightbox-caption .artwork-sold { margin-top: 0.7rem; }
 }
+
+/* iPhone: size the enlarged view to the part of the screen Safari's toolbars leave visible,
+   so the inquiry button under the price is never hidden behind the bottom toolbar */
+.lightbox { height: 100vh; height: 100dvh; max-height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+@media (max-width: 900px) {
+  .lightbox-stage img { max-height: 40vh; max-height: 40svh; }
+  .lightbox-caption { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
+}
