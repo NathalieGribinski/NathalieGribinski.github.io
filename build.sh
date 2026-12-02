@@ -138,6 +138,10 @@ ruby -rjson -e '
           a["artworkSurface"] = $1.downcase
         end
       end
+      if (pr = f[%r{<span class="artwork-price">\$([\d,]+)</span>}, 1])
+        a["offers"] = { "@type" => "Offer", "price" => pr.delete(","), "priceCurrency" => "USD",
+                        "availability" => "https://schema.org/InStock", "url" => site + page.sub(out, "").sub(/index\.html\z/, "") }
+      end
       d = f[%r{<div class="artwork-description"[^>]*>(.*?)</div>}m, 1]
       a["description"] = d.gsub(/<[^>]+>/, "").gsub(/\s+/, " ").strip if d && !d.strip.empty?
       a
