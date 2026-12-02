@@ -861,3 +861,11 @@ html { scroll-behavior: smooth; }
 .paint-drip::after { width: 118%; aspect-ratio: 1 / 1.2; translate: -50% 22%; border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%; box-shadow: inset -1px -2px 2px rgba(0,0,0,.22), inset 1px 1px 1px rgba(255,255,255,.2); transition-delay: 380ms; }
 .tiles--palette .tile-label { margin-top: 1.4rem; }
 .tiles--palette .tile-label { margin-top: 2.2rem; }
+/* Small palettes: name always shown underneath, in light grey */
+.series-thumb-name {
+  position: absolute; top: calc(100% + 14px); bottom: auto; left: -8px; right: -8px; padding: 0;
+  background: none; color: #bdbab4; font-size: 0.8rem; line-height: 1.25; text-align: center;
+  opacity: 1; z-index: 2;
+}
+.series-thumbs { padding-bottom: 2.6rem; row-gap: 3.4rem; }
+.series-thumb-name { top: 117%; font-weight: 400; }
