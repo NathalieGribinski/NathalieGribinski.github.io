@@ -799,3 +799,6 @@ html { scroll-behavior: smooth; }
   .contact-grid { grid-template-columns: minmax(16rem, 24rem) minmax(0, 46rem); }
 }
 @media (max-width: 900px) { .contact-photo { max-width: 20rem; } }
+
+/* Portraits (About, CV, Contact): orange frame */
+.about-portrait, .cv-photo img, .contact-photo { border: 6px solid var(--accent); box-sizing: border-box; }
