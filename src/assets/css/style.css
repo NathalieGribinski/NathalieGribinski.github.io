@@ -131,7 +131,7 @@ main { display: block; }
 .section + .section { padding-top: 0; }
 .container { margin: 0; }  /* starts at the page margin, in line with the name */
 .prose { max-width: var(--measure); margin: 0; }
-.prose.statement { margin: 0 auto; } /* homepage statement stays centered */
+
 .center { text-align: center; }
 
 .page-title { padding: var(--space-3) var(--edge) var(--space-3); text-align: left; }  /* orange title close to the menu */
@@ -139,14 +139,14 @@ main { display: block; }
 .page-title p { color: var(--text-muted); max-width: var(--measure); margin: 0; }
 
 /* Home */
-.hero { text-align: center; padding: var(--space-4) var(--edge) var(--space-4); }
-.hero h1 { font-size: clamp(2.4rem, 7vw, 4rem); margin-bottom: var(--space-3); }
-.hero .tagline { font-size: clamp(1.4rem, 3.5vw, 2rem); max-width: 34ch; margin: 0 auto; }
+.hero { text-align: left; padding: var(--space-3) var(--edge) var(--space-3); }  /* same as every page title */
+.hero h1 { margin-bottom: var(--space-2); }
+.hero .tagline { font-size: clamp(1.25rem, 2.6vw, 1.6rem); max-width: 34ch; margin: 0; }
 .pull-quote {
   color: var(--accent-text); font-style: italic; font-size: 1.35rem;
-  text-align: center; margin: 0 0 var(--space-4);
+  text-align: left; margin: 0 0 var(--space-3);
 }
-.statement { text-align: center; }
+.statement { text-align: left; }
 .statement strong { font-weight: 600; }
 .statement .closing { font-style: italic; color: var(--text-muted); margin-top: var(--space-3); }
 
@@ -365,3 +365,6 @@ main { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* "← All paintings" link under a series title */
+.back-link { margin: calc(-1 * var(--space-1)) 0 var(--space-3); }
