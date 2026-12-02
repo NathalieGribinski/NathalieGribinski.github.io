@@ -17,10 +17,8 @@ nav: contact
       <p class="contact-shipping"><a href="/shipping/">Shipping &amp; Returns</a></p>
     </div>
 
-    <!-- To deliver messages straight to your inbox, put a form service address
-         (for example https://formspree.io/f/xxxx) in data-endpoint. Without one,
-         sending opens the visitor's email app with the message filled in. -->
-    <form class="contact-form" data-endpoint="" novalidate>
+    <!-- Where messages go is set once in assets/js/main.js (FORM_ENDPOINT). -->
+    <form class="contact-form" novalidate>
       <fieldset class="field-name">
         <legend>Name <span class="req">(required)</span></legend>
         <div class="field-row">

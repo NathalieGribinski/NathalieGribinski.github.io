@@ -18,23 +18,81 @@ if (toggle && nav) {
   });
 }
 
-// Inquiry buttons: <a class="inquire" data-title="Flying Souls">Inquire about this piece</a>
-// Opens an email to Nathalie with the painting's title and page already filled in.
+// Where messages go. Paste the form service address here once (for example
+// https://formspree.io/f/abcdwxyz) and every form on the site delivers straight
+// to Nathalie's inbox. Left empty, sending opens the visitor's email app instead.
+const FORM_ENDPOINT = '';
 const INQUIRY_EMAIL = 'ngribinski@gmail.com';
-function wireInquiry(link) {
-  const title = link.dataset.title;
-  const subject = `Inquiry: "${title}"`;
-  const body = `Hello Nathalie,\n\nI'm interested in your painting "${title}" (${location.href}).\n\nCould you tell me more about its availability and price?\n\nThank you,\n`;
-  link.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  if (!link.getAttribute('aria-label')) {
-    link.setAttribute('aria-label', `Inquire about "${title}" by email`);
+const sendMessage = async (data, subject, body) => {
+  if (FORM_ENDPOINT) {
+    data.append('_subject', subject);
+    const res = await fetch(FORM_ENDPOINT, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).catch(() => null);
+    if (res && res.ok) return true;
   }
-}
-document.querySelectorAll('.inquire[data-title]').forEach(wireInquiry);
+  location.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return false;
+};
 
-// Contact form. With data-endpoint set (a form service URL) it sends the message there;
-// otherwise it opens the visitor's email app addressed to Nathalie with everything filled in.
-const contactForm = document.querySelector('.contact-form');
+// Inquiry buttons: <a class="inquire" data-title="Flying Souls">Inquire about this piece</a>
+// Open a short form with the painting already filled in (the link stays a plain email as a fallback).
+const inquiryBox = document.createElement('dialog');
+inquiryBox.className = 'inquiry';
+inquiryBox.setAttribute('aria-labelledby', 'inquiry-heading');
+inquiryBox.innerHTML = `
+  <button class="inquiry-close" type="button" aria-label="Close">×</button>
+  <div class="inquiry-art"><img alt=""><div><p class="inquiry-kicker">Inquiry</p><h2 id="inquiry-heading"></h2></div></div>
+  <form class="contact-form inquiry-form" novalidate>
+    <input type="hidden" name="painting">
+    <input type="hidden" name="page">
+    <label>Your name <span class="req">(required)</span><input type="text" name="name" autocomplete="name" required></label>
+    <label>Email <span class="req">(required)</span><input type="email" name="email" autocomplete="email" required></label>
+    <label>Message<textarea name="message" rows="5"></textarea></label>
+    <p class="form-error" role="alert" hidden>Please enter your name and a valid email address.</p>
+    <button class="button" type="submit">Send inquiry</button>
+    <p class="form-success" role="status" hidden>Thank you! Nathalie will get back to you soon.</p>
+  </form>`;
+document.body.append(inquiryBox);
+const inquiryForm = inquiryBox.querySelector('form');
+inquiryBox.querySelector('.inquiry-close').addEventListener('click', () => inquiryBox.close());
+inquiryBox.addEventListener('click', (e) => { if (e.target === inquiryBox) inquiryBox.close(); });
+document.addEventListener('click', (e) => {
+  const link = e.target.closest('.inquire[data-title]');
+  if (!link || e.metaKey || e.ctrlKey) return;
+  e.preventDefault();
+  const title = link.dataset.title;
+  const pic = link.closest('figure')?.querySelector('img') || document.querySelector('.lightbox[open] .lightbox-stage img');
+  const art = inquiryBox.querySelector('.inquiry-art img');
+  art.hidden = !pic; if (pic) art.src = pic.currentSrc || pic.src;
+  inquiryBox.querySelector('h2').textContent = title;
+  inquiryForm.reset();
+  inquiryForm.querySelector('.form-error').hidden = true;
+  inquiryForm.querySelector('.form-success').hidden = true;
+  inquiryForm.querySelector('button[type=submit]').hidden = false;
+  inquiryForm.painting.value = title;
+  inquiryForm.page.value = location.href;
+  inquiryForm.message.value = `Hello Nathalie,\n\nI'm interested in "${title}". Could you tell me more about its availability and price?\n\nThank you`;
+  inquiryBox.showModal();
+  inquiryForm.name.focus();
+});
+inquiryForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const err = inquiryForm.querySelector('.form-error');
+  if (!inquiryForm.checkValidity()) { err.hidden = false; inquiryForm.querySelector(':invalid')?.focus(); return; }
+  err.hidden = true;
+  const data = new FormData(inquiryForm);
+  const subject = `Inquiry: "${data.get('painting')}"`;
+  const body = `${data.get('message')}\n\n${data.get('name')}\n${data.get('email')}\n${data.get('page')}`;
+  if (await sendMessage(data, subject, body)) {
+    inquiryForm.querySelector('.form-success').hidden = false;
+    inquiryForm.querySelector('button[type=submit]').hidden = true;
+  }
+});
+document.querySelectorAll('.inquire[data-title]').forEach((link) => {
+  link.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(`Inquiry: "${link.dataset.title}"`)}`;
+});
+
+// Contact page form: sent the same way as inquiries (see FORM_ENDPOINT above).
+const contactForm = document.querySelector('.contact-form:not(.inquiry-form)');
 if (contactForm) {
   contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -44,14 +102,9 @@ if (contactForm) {
     err.hidden = true;
     const data = new FormData(contactForm);
     const name = `${data.get('first_name')} ${data.get('last_name')}`.trim();
-    const endpoint = contactForm.dataset.endpoint;
-    if (endpoint) {
-      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } }).catch(() => null);
-      if (res && res.ok) { contactForm.reset(); ok.hidden = false; return; }
-    }
     const subject = `Message from ${name} (nathaliegribinski.art)`;
     const body = `${data.get('message')}\n\n${name}\n${data.get('email')}`;
-    location.href = `mailto:${INQUIRY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    if (await sendMessage(data, subject, body)) { contactForm.reset(); ok.hidden = false; }
   });
 }
 

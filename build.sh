@@ -81,6 +81,11 @@ for page in src/pages/*.html; do
   head=${HEAD//\{\{title\}\}/$title}
   head=${head//\{\{description\}\}/$description}
   head=${head//\{\{path\}\}/$path}
+  # Link previews (Messages, WhatsApp, Facebook...) show this page's own painting.
+  ogimage=/assets/img/share/$name.jpg
+  [ -f "src$ogimage" ] || ogimage=/assets/img/share/index.jpg
+  head=${head//\{\{ogimage\}\}/$ogimage}
+  [ "$name" != "404" ] && echo "$path" >> "$OUT/.paths"
   footer=${FOOTER//\{\{year\}\}/$YEAR}
 
   {
@@ -100,6 +105,49 @@ for page in src/pages/*.html; do
   } > "$target"
   echo "built $path"
 done
+
+# Sitemap and robots.txt, so search engines find every page.
+{
+  echo '<?xml version="1.0" encoding="UTF-8"?>'
+  echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+  today=$(date +%Y-%m-%d)
+  while read -r p; do echo "  <url><loc>https://www.nathaliegribinski.art$p</loc><lastmod>$today</lastmod></url>"; done < "$OUT/.paths"
+  echo '</urlset>'
+} > "$OUT/sitemap.xml"
+rm "$OUT/.paths"
+printf 'User-agent: *\nAllow: /\n\nSitemap: https://www.nathaliegribinski.art/sitemap.xml\n' > "$OUT/robots.txt"
+
+# Painting details in a form Google understands (title, medium, size, year, picture),
+# added to every page that shows paintings.
+ruby -rjson -e '
+  out = ARGV[0]; site = "https://www.nathaliegribinski.art"
+  artist = { "@type" => "Person", "name" => "Nathalie Gribinski", "url" => site + "/" }
+  Dir[File.join(out, "**", "index.html")].each do |page|
+    s = File.read(page, encoding: "UTF-8")
+    items = s.scan(%r{<figure class="artwork[^"]*">(.*?)</figure>}m).map do |(f)|
+      title = f[%r{<span class="artwork-title">([^<]+)</span>}, 1] or next
+      src = f[/<img src="([^"]+)"/, 1] or next
+      a = { "@type" => "VisualArtwork", "name" => title.strip, "image" => site + src, "creator" => artist }
+      f.scan(%r{<span class="artwork-meta">([^<]+)</span>}).flatten.map(&:strip).each do |m|
+        if m =~ /\A(?:19|20)\d\d\z/ then a["dateCreated"] = m
+        elsif m =~ /\A([\d.]+)\s*[x\u00d7]\s*([\d.]+)(?:\s*[x\u00d7]\s*([\d.]+))?\s*in/
+          a["height"] = { "@type" => "Distance", "name" => "#{$1} in" }
+          a["width"] = { "@type" => "Distance", "name" => "#{$2} in" }
+        elsif m =~ /\b(canvas|paper|board|panel|wood)\b/i
+          a["artMedium"] = m
+          a["artworkSurface"] = $1.downcase
+        end
+      end
+      d = f[%r{<div class="artwork-description"[^>]*>(.*?)</div>}m, 1]
+      a["description"] = d.gsub(/<[^>]+>/, "").gsub(/\s+/, " ").strip if d && !d.strip.empty?
+      a
+    end.compact
+    next if items.empty?
+    data = { "@context" => "https://schema.org", "@type" => "ItemList",
+             "itemListElement" => items.each_with_index.map { |a, i| { "@type" => "ListItem", "position" => i + 1, "item" => a } } }
+    json = JSON.generate(data).gsub("</", "<\\/")
+    File.write(page, s.sub("</head>", %(<script type="application/ld+json">#{json}</script>\n</head>)))
+  end' "$OUT"
 
 # Grids show light copies (assets/img/sm/, shortest side 600px); the enlarged
 # view still opens the full-quality original (data-full / data-gallery).

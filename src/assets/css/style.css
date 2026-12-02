@@ -869,3 +869,22 @@ html { scroll-behavior: smooth; }
 }
 .series-thumbs { padding-bottom: 2.6rem; row-gap: 3.4rem; }
 .series-thumb-name { top: 117%; font-weight: 400; }
+
+/* Inquiry form: opens over the page when "Inquire about this piece" is clicked */
+.inquiry {
+  width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto;
+  padding: 2rem; border: 0; border-radius: 6px; background: var(--bg, #242322); color: var(--text);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5);
+}
+.inquiry::backdrop { background: rgba(10,10,9,.72); }
+.inquiry-close {
+  position: absolute; top: .6rem; right: .7rem; width: 2.2rem; height: 2.2rem;
+  border: 0; background: none; color: var(--text-muted); font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.inquiry-close:hover { color: var(--text); }
+.inquiry-art { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; padding-right: 2rem; }
+.inquiry-art img { width: 72px; height: 72px; object-fit: cover; flex: none; }
+.inquiry-kicker { margin: 0 0 .2rem; font-family: var(--font-nav); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted); }
+.inquiry h2 { margin: 0; font-size: 1.5rem; color: var(--accent-text); }
+.inquiry-form textarea { min-height: 7rem; }
+@media (max-width: 640px) { .inquiry { padding: 1.5rem 1.25rem; } }
