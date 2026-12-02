@@ -469,3 +469,11 @@ html { scroll-behavior: smooth; }
   .lightbox-caption { max-height: 38vh; text-align: center; }
   .lightbox-caption .inquire { margin-top: var(--space-2); }
 }
+
+/* Series introduction shown beside paintings without their own description */
+.lightbox-series-name {
+  font-family: var(--font-nav); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);
+  margin-bottom: var(--space-1) !important;
+}
+.lightbox-series p:not(.lightbox-series-name) { font-size: 0.95rem; color: var(--text); }
