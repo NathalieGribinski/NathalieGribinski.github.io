@@ -477,3 +477,20 @@ html { scroll-behavior: smooth; }
   margin-bottom: var(--space-1) !important;
 }
 .lightbox-series p:not(.lightbox-series-name) { font-size: 0.95rem; color: var(--text); }
+
+/* Enlarged view: keep the text panel right next to the picture */
+.lightbox-inner {
+  grid-template-columns: auto minmax(14rem, 20rem);
+  justify-content: center; column-gap: 40px;
+}
+.lightbox-main { width: auto; }
+.lightbox-stage { width: auto; }
+.lightbox-stage img {
+  max-height: calc(100vh - 190px);
+  max-width: calc(100vw - 20rem - 40px - 2 * var(--edge) - 24px);
+}
+@media (max-width: 900px) {
+  .lightbox-inner { grid-template-columns: 1fr; justify-content: stretch; }
+  .lightbox-stage, .lightbox-main { width: 100%; }
+  .lightbox-stage img { max-width: 100%; max-height: 55vh; }
+}

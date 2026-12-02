@@ -122,35 +122,6 @@ stage.addEventListener('pointermove', (e) => { if (stage.classList.contains('is-
 box.addEventListener('close', resetZoom);
   box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner') || e.target.classList.contains('lightbox-stage') || e.target.classList.contains('lightbox-main')) box.close(); });
-  // Series introduction for a painting: its own section's text first (e.g. "Original
-  // Tourlicoulis"), otherwise the introduction at the top of the page.
-  const seriesIntro = (fig) => {
-    const textOf = (root) => [...root.querySelectorAll('p')].filter((p) =>
-      !p.closest('.art-grid, figure, .digital-series') && !p.querySelector('a.button') &&
-      !p.classList.contains('eyebrow') && !p.classList.contains('series-dates') && p.textContent.trim().length > 30);
-    const section = fig.closest('section');
-    let paras = section ? textOf(section) : [];
-    let name = section?.querySelector('h2')?.textContent;
-    if (!paras.length) {
-      const intro = document.querySelector('main .page-title');
-      paras = intro ? textOf(intro) : [];
-      if (!paras.length) {
-        const first = document.querySelector('main .content-section');
-        paras = first ? textOf(first) : [];
-      }
-      name = document.querySelector('main h1')?.textContent;
-    }
-    if (!paras.length) return null;
-    const wrap = document.createElement('div');
-    wrap.className = 'lightbox-description lightbox-series';
-    const h = document.createElement('p');
-    h.className = 'lightbox-series-name';
-    h.textContent = name ? `About ${name.trim()}` : 'About the series';
-    wrap.append(h);
-    paras.forEach((p) => { const c = document.createElement('p'); c.innerHTML = p.innerHTML; wrap.append(c); });
-    return wrap;
-  };
-
   artImages.forEach((img) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
@@ -170,10 +141,6 @@ box.addEventListener('close', resetZoom);
       const desc = fig.querySelector('.artwork-description');
       if (desc) {
         const d = document.createElement('div'); d.className = 'lightbox-description'; d.innerHTML = desc.innerHTML; caption.append(d);
-      } else {
-        // No description of its own: show the introduction of the series it belongs to.
-        const series = seriesIntro(fig);
-        if (series) caption.append(series);
       }
       const sold = fig.querySelector('.artwork-sold');
       if (sold) caption.append(sold.cloneNode(true));
