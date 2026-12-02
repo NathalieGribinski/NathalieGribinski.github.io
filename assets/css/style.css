@@ -746,3 +746,9 @@ html { scroll-behavior: smooth; }
 /* Videos: more space between them */
 .video-grid { gap: 72px 56px; }
 @media (max-width: 900px) { .video-grid { gap: 56px 32px; } }
+
+/* CV: portrait on the left, beside the text; it stays in view while scrolling */
+@media (min-width: 901px) {
+  .cv-layout { grid-template-columns: minmax(16rem, 24rem) minmax(0, 46rem); }
+  .cv-photo { order: -1; position: sticky; top: var(--space-4); }
+}
