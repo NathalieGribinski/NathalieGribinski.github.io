@@ -569,3 +569,40 @@ html { scroll-behavior: smooth; }
 .home-split-grid { grid-template-columns: minmax(0, 40rem) 548px; column-gap: 89px; }
 @media (max-width: 1000px) { .home-split-grid { grid-template-columns: 1fr; } }
 @media (max-width: 1200px) { .home-split-grid { grid-template-columns: 1fr; row-gap: var(--space-4); } .home-tiles { max-width: 548px; } }
+
+/* Series pages: intro text on the left, box of sub-series links on the right */
+.series-top {
+  display: grid; grid-template-columns: minmax(0, var(--measure)) minmax(15rem, 19rem);
+  gap: var(--space-5); align-items: start; margin-top: var(--space-2);
+}
+.series-nav {
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: var(--space-3); background: var(--bg-raised);
+}
+.series-nav-title {
+  font-size: 0.8rem !important; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted); margin: 0 0 var(--space-2) !important;
+}
+.series-nav ul { list-style: none; margin: 0; padding: 0; }
+.series-nav li + li { border-top: 1px solid var(--line); }
+.series-nav a {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.7rem 0; color: var(--accent-text); text-decoration: none; font-weight: 500;
+}
+.series-nav a::after { content: "↓"; color: var(--text-muted); font-weight: 400; }
+.series-nav a:hover { color: var(--text); }
+.series-section { scroll-margin-top: var(--space-3); }
+
+/* Arrow after each sub-series's last painting, back to the top */
+.section-top-wrap { display: flex; justify-content: flex-end; margin: var(--space-3) 0 0; }
+.section-top {
+  width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); transition: background-color 150ms ease;
+}
+.section-top:hover { background: var(--accent-text); color: var(--on-accent); }
+.section-top svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+@media (max-width: 900px) {
+  .series-top { grid-template-columns: 1fr; gap: var(--space-3); }
+  .series-nav { order: -1; }   /* phones: the list comes first, so the parts are easy to reach */
+}
