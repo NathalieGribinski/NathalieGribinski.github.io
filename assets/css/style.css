@@ -544,3 +544,6 @@ html { scroll-behavior: smooth; }
   .lightbox-stage { align-items: center; }
   .lightbox-caption { grid-column: 1; grid-row: 3; align-self: start; }
 }
+
+/* Commissions: 50px between the text and "Examples of Past Work" */
+.examples-title { margin-top: 50px; }
