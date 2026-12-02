@@ -494,3 +494,6 @@ html { scroll-behavior: smooth; }
   .lightbox-stage, .lightbox-main { width: 100%; }
   .lightbox-stage img { max-width: 100%; max-height: 55vh; }
 }
+
+/* Thin line under the menu */
+.site-header { border-bottom: 1px solid var(--line); }
