@@ -649,3 +649,10 @@ html { scroll-behavior: smooth; }
 }
 .series-nav { width: max-content; }
 @media (max-width: 640px) { .series-nav { width: auto; } }
+
+/* Enlarged view: picture sits at the top, text bottom-aligned with the picture, thumbnails right below */
+.lightbox-inner { grid-template-rows: auto auto; align-content: start; }
+.lightbox-stage { height: auto; align-items: start; }
+@media (max-width: 900px) {
+  .lightbox-inner { grid-template-rows: auto auto auto; }
+}
