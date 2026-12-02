@@ -736,3 +736,9 @@ html { scroll-behavior: smooth; }
 .series-card-link { display: block; }
 .series-card-link img { transition: transform 250ms ease, opacity 250ms ease; }
 .series-card-link:hover img { opacity: 0.9; }
+
+/* Digital: horse and monster drawn at the same size inside equal dark boxes (a bit smaller than the horse was) */
+.series-card-link { background: var(--digital-navy); border-radius: var(--radius); overflow: hidden; }
+.series-card-link img { display: block; transform-origin: 50% 50%; }
+.series-card-link img[src*="horse-animals"] { transform: translateY(-1.9%) scale(0.897); }
+.series-card-link img[src*="name-monsters"] { transform: scale(0.81); }
