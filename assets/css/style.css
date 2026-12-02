@@ -786,3 +786,9 @@ html { scroll-behavior: smooth; }
   background: var(--accent-dark); border-color: var(--accent-dark); color: #fff;
 }
 .inquire:hover { color: #fff; }
+
+/* About: smaller portrait on the left, like the CV page */
+@media (min-width: 801px) {
+  .about-intro { grid-template-columns: minmax(16rem, 24rem) minmax(0, 46rem); gap: var(--space-5); }
+  .about-portrait { width: 100%; height: auto; }
+}
