@@ -62,7 +62,10 @@ if (artImages.length) {
   box.className = 'lightbox';
   box.setAttribute('aria-label', 'Enlarged painting');
   box.innerHTML = '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
-    '<div class="lightbox-inner"><div class="lightbox-stage"><img alt=""></div><div class="lightbox-thumbs"></div><div class="lightbox-caption"></div></div>';
+    '<div class="lightbox-inner">' +
+      '<div class="lightbox-main"><div class="lightbox-stage"><img alt=""></div><div class="lightbox-thumbs"></div></div>' +
+      '<div class="lightbox-caption"></div>' +   // title, details and description, on the right
+    '</div>';
   document.body.appendChild(box);
   const bigImg = box.querySelector('img');
   const thumbs = box.querySelector('.lightbox-thumbs');
@@ -118,7 +121,7 @@ bigImg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === '
 stage.addEventListener('pointermove', (e) => { if (stage.classList.contains('is-zoomed')) aim(e); });
 box.addEventListener('close', resetZoom);
   box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
-  box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner') || e.target.classList.contains('lightbox-stage')) box.close(); });
+  box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner') || e.target.classList.contains('lightbox-stage') || e.target.classList.contains('lightbox-main')) box.close(); });
   artImages.forEach((img) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
@@ -129,12 +132,20 @@ box.addEventListener('close', resetZoom);
       bigImg.alt = img.alt;
       const title = fig.querySelector('.artwork-title')?.textContent || '';
       showThumbs(img, title);
-      const meta = [...fig.querySelectorAll('.artwork-meta')].map((m) => m.textContent).join(' · ');
       caption.innerHTML = '';
-      const t = document.createElement('strong'); t.textContent = title; caption.append(t);
-      if (meta) { caption.append(document.createElement('br'), meta); }
+      const t = document.createElement('h2'); t.className = 'lightbox-title'; t.textContent = title; caption.append(t);
+      fig.querySelectorAll('.artwork-meta').forEach((m) => {
+        const p = document.createElement('p'); p.className = 'lightbox-meta'; p.textContent = m.textContent; caption.append(p);
+      });
+      // The painting's description from the old website, when it has one.
+      const desc = fig.querySelector('.artwork-description');
+      if (desc) {
+        const d = document.createElement('div'); d.className = 'lightbox-description'; d.innerHTML = desc.innerHTML; caption.append(d);
+      }
+      const sold = fig.querySelector('.artwork-sold');
+      if (sold) caption.append(sold.cloneNode(true));
       const inquire = fig.querySelector('.inquire');
-      if (inquire) { caption.append(document.createElement('br'), inquire.cloneNode(true)); }
+      if (inquire) caption.append(inquire.cloneNode(true));
       // Digital illustrations open on their own navy background.
       box.classList.toggle('lightbox--navy', !!img.closest('#carnival, #monsters'));
       box.showModal();
