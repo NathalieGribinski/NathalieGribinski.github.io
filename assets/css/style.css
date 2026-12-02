@@ -429,3 +429,9 @@ html { scroll-behavior: smooth; }
 .series-card figcaption,
 .video figcaption { margin-top: var(--caption-gap); }
 .tile-label { margin-top: var(--caption-gap); }
+
+/* More breathing room between paintings */
+.art-grid, .tiles { gap: 64px 48px; }            /* rows 64px apart, paintings 48px apart */
+.tiles--four { gap: 64px 48px; }
+@media (max-width: 900px) { .tiles--four { gap: 48px 24px; } }
+@media (max-width: 600px) { .art-grid, .tiles { gap: 48px 20px; } }
