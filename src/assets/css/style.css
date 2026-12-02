@@ -531,3 +531,16 @@ html { scroll-behavior: smooth; }
 
 /* Taglines under page titles: wide enough not to break awkwardly */
 .lede { max-width: 48rem !important; }
+
+/* Enlarged view: text panel's bottom lines up with the bottom of the picture */
+.lightbox-inner { grid-template-rows: minmax(0, 1fr) auto; }
+.lightbox-main { display: contents; }                 /* picture and thumbnails join the main grid */
+.lightbox-stage { grid-column: 1; grid-row: 1; height: 100%; align-items: end; justify-items: center; }
+.lightbox-thumbs { grid-column: 1; grid-row: 2; }
+.lightbox-caption { grid-column: 2; grid-row: 1; align-self: end; }
+.lightbox-caption > :last-child { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .lightbox-inner { grid-template-rows: minmax(0, 1fr) auto auto; }
+  .lightbox-stage { align-items: center; }
+  .lightbox-caption { grid-column: 1; grid-row: 3; align-self: start; }
+}
