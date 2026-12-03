@@ -801,7 +801,7 @@ html { scroll-behavior: smooth; }
 @media (max-width: 900px) { .contact-photo { max-width: 20rem; } }
 
 /* Portraits (About, CV, Contact): orange frame */
-.about-portrait, .cv-photo img, .contact-photo { border: 3px solid #fff; box-sizing: border-box; }   /* thin white frame */
+.about-portrait, .cv-photo img, .contact-photo { border: 1.5px solid #fff; box-sizing: border-box; }   /* thin white frame */
 
 /* Palettes: paint dabs in the painting's colors instead of tilting */
 .tiles--palette .tile:hover .tile-media img, .series-thumb:hover img { transform: none; }
