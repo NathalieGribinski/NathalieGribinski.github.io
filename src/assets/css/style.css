@@ -946,3 +946,8 @@ html { scroll-behavior: smooth; }
 
 /* Footer name a bit smaller */
 .footer-name { font-size: 1rem; }
+
+/* Footer: no gaps between the lines */
+.footer-inner p { margin: 0; line-height: 1.45; }
+.footer-name { margin-bottom: 2px; }
+.footer-copy { margin-top: 0.6rem; }
