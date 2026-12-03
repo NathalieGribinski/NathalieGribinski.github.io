@@ -937,3 +937,6 @@ html { scroll-behavior: smooth; }
   .lightbox-stage img { max-height: 40vh; max-height: 40svh; }
   .lightbox-caption { padding-bottom: calc(40px + env(safe-area-inset-bottom, 0px)); }
 }
+
+/* Phones: name in the menu bar about half the size */
+@media (max-width: 640px) { .site-name { font-size: 0.8rem; letter-spacing: 0.02em; } }
