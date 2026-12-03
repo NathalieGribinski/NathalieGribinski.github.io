@@ -948,10 +948,7 @@ html { scroll-behavior: smooth; }
 .footer-name { font-size: 1rem; }
 
 
-/* Tighter line spacing in all paragraphs */
-body { line-height: 1.4; }
-.contact-card { line-height: 1.4; }
-.lightbox-description { line-height: 1.4; }
 
-/* Footer keeps its original line spacing */
-.footer-inner { line-height: 1.65; }
+
+/* Less space between paragraphs (line spacing unchanged) */
+main p, .digital-text p, .lightbox-description p { margin-bottom: 0.45rem; }
