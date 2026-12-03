@@ -967,5 +967,5 @@ main p, .digital-text p, .lightbox-description p { margin-bottom: 0.45rem; }
 /* Home: closing sentence in orange */
 .statement .closing { color: var(--accent); }
 
-/* Desktop: footer name 40% smaller (1rem -> 0.6rem) */
-@media (min-width: 641px) { .footer-name { font-size: 0.6rem; } }
+/* Desktop: footer name 0.75rem */
+@media (min-width: 641px) { .footer-name { font-size: 0.75rem; } }
