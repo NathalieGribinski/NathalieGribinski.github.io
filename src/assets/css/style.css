@@ -951,3 +951,8 @@ html { scroll-behavior: smooth; }
 .footer-inner p { margin: 0; line-height: 1.45; }
 .footer-name { margin-bottom: 2px; }
 .footer-copy { margin-top: 0.6rem; }
+
+/* Tighter line spacing in all paragraphs */
+body { line-height: 1.4; }
+.contact-card { line-height: 1.4; }
+.lightbox-description { line-height: 1.4; }
