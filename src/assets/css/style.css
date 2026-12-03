@@ -943,3 +943,6 @@ html { scroll-behavior: smooth; }
 
 /* Phones: Contact photo first, above the title and the form */
 @media (max-width: 900px) { .contact-grid { grid-template-areas: "side" "intro" "form"; } }
+
+/* Footer name a bit smaller */
+.footer-name { font-size: 1rem; }
