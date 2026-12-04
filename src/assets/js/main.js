@@ -330,3 +330,9 @@ if (palettes.length) {
   [0, 150, 400, 800, 1500, 2500].forEach((ms) => setTimeout(() => { if (!moved) settle(); }, ms));
   window.addEventListener('load', () => { if (!moved) settle(); });
 })();
+
+// The thin white line around each painting appears once the picture has loaded.
+document.querySelectorAll('.art-grid .artwork > img').forEach((img) => {
+  const done = () => img.classList.add('is-loaded');
+  if (img.complete && img.naturalWidth) done(); else img.addEventListener('load', done, { once: true });
+});
