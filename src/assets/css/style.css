@@ -987,3 +987,5 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Phone: page titles (About, Paintings, Corporate...) 15% bigger (2rem -> 2.3rem) */
 @media (max-width: 640px) { h1 { font-size: 2.3rem; } }
+
+.lightbox-thumb[hidden] { display: none; }

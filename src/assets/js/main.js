@@ -211,7 +211,15 @@ box.addEventListener('close', resetZoom);
     const base = bigImg.getBoundingClientRect().height;
     bigImg.style.maxHeight = `${Math.min(base + spare, window.innerHeight * 0.75)}px`;
   };
-  const layout = () => { fitImage(); placeArrows(); };
+  // On phones the little photos stay on one line: the ones that would wrap are left out.
+  const trimThumbs = () => {
+    const items = [...thumbs.children];
+    items.forEach((b) => { b.hidden = false; });
+    if (!phone.matches || !box.open || items.length < 2) return;
+    const top = items[0].offsetTop;
+    items.forEach((b) => { if (b.offsetTop > top + 4) b.hidden = true; });
+  };
+  const layout = () => { trimThumbs(); fitImage(); placeArrows(); };
   bigImg.addEventListener('load', layout);
   window.addEventListener('resize', layout);
   artImages.forEach((img, i) => {
