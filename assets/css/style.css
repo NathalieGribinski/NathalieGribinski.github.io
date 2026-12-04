@@ -1039,3 +1039,7 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .book-flip { text-align: center; margin-top: 1.5rem; }
 
 .artwork[id] { scroll-margin-top: 40px; }
+/* Full-screen view of a wide picture: arrows together at the bottom, in the empty space */
+.lightbox-full.arrows-bottom .full-prev, .lightbox-full.arrows-bottom .full-next { top: auto; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: none; }
+.lightbox-full.arrows-bottom .full-prev { left: calc(50% - 38px); }
+.lightbox-full.arrows-bottom .full-next { right: calc(50% - 38px); }
