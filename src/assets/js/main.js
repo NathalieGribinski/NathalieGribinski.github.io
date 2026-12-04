@@ -159,14 +159,16 @@ if (artImages.length) {
 const full = document.createElement('div');
 full.className = 'lightbox-full';
 full.hidden = true;
-full.innerHTML = '<img alt=""><button class="lightbox-close" type="button" aria-label="Back to the painting details">×</button>';
+full.innerHTML = '<img alt=""><button class="lightbox-close" type="button" aria-label="Back to the painting details">×</button>' +
+  '<button class="full-prev" type="button" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+  '<button class="full-next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
 box.append(full);
 const fullImg = full.querySelector('img');
 bigImg.tabIndex = 0;
 bigImg.setAttribute('role', 'button');
 bigImg.setAttribute('aria-label', 'See the whole picture full screen');
 const setZoom = (on) => {
-  if (on) { fullImg.src = bigImg.currentSrc || bigImg.src; fullImg.alt = bigImg.alt; }
+  if (on) { fullImg.src = bigImg.src; fullImg.alt = bigImg.alt; }
   full.hidden = !on;
   if (on) full.querySelector('button').focus();
   else if (box.open) bigImg.focus({ preventScroll: true });
@@ -187,9 +189,13 @@ box.addEventListener('close', resetZoom);
   box.querySelector('.lightbox-next').addEventListener('click', showNext);
   box.querySelector('.lightbox-prev').addEventListener('click', showPrev);
   box.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowRight') { e.preventDefault(); showNext(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); showPrev(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(showNext); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); step(showPrev); }
   });
+  // In the full-screen view, the small arrows go straight to the next picture, still full screen.
+  const step = (go) => { const keep = !full.hidden; go(); if (keep) setZoom(true); };
+  full.querySelector('.full-next').addEventListener('click', (e) => { e.stopPropagation(); step(showNext); });
+  full.querySelector('.full-prev').addEventListener('click', (e) => { e.stopPropagation(); step(showPrev); });
   // On phones the orange arrows sit on either side of the painting's title.
   const phone = window.matchMedia('(max-width: 900px)');
   const arrows = [box.querySelector('.lightbox-prev'), box.querySelector('.lightbox-next')];
