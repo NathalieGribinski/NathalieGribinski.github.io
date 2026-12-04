@@ -967,3 +967,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Desktop: footer name 0.75rem */
 @media (min-width: 641px) { .footer-name { font-size: 0.75rem; } }
+
+/* Phone: footer name 25% bigger (1rem -> 1.25rem) */
+@media (max-width: 640px) { .footer-name { font-size: 1.25rem; } }
