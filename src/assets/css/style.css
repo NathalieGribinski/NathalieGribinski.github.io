@@ -1056,13 +1056,18 @@ main p:has(> .button) { margin-top: 1.5rem; }
 /* Phone: paintings a bit bigger, with a smaller gap between them (they never touch) */
 @media (max-width: 600px) { .art-grid { column-gap: 10px; margin-left: -12px; margin-right: -12px; } }
 
-/* Paintings (not the digital animals and monsters): a very thin white line around each picture.
-   Each picture keeps its own shape, resting on the bottom of a square space so the titles line up. */
-section:not(#carnival):not(#monsters) > .container > .art-grid > .artwork,
-section:not(#carnival):not(#monsters) .art-grid .artwork { container-type: inline-size; display: grid; grid-template-rows: 100cqi auto; }
+/* A very thin white line around each picture.
+   Paintings keep their own shape, resting on the bottom of a square space (made by ::before,
+   as wide as the card) so the titles line up. The digital animals and monsters keep their navy square. */
+.art-grid .artwork { container-type: inline-size; display: grid; grid-template-columns: 100%; }
+.art-grid .artwork::before { content: ""; grid-area: 1 / 1; height: 100cqi; }
+.art-grid .artwork > img { grid-area: 1 / 1; border: 0.5px solid #fff; box-sizing: border-box; }
 section:not(#carnival):not(#monsters) .art-grid .artwork > img {
   align-self: end; justify-self: center;
   width: auto; height: auto; max-width: 100%; max-height: 100cqi; aspect-ratio: auto;
-  border: 1px solid #fff; box-sizing: border-box;
 }
-section:not(#carnival):not(#monsters) .art-grid .artwork > img:not(.is-loaded) { border-color: transparent; }
+.art-grid .artwork > img:not(.is-loaded) { border-color: transparent; }
+
+/* Rows of the same category a little closer together */
+.art-grid { row-gap: 40px; }
+@media (max-width: 600px) { .art-grid { row-gap: 32px; } }
