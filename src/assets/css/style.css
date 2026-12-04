@@ -1008,3 +1008,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .full-prev { left: 10px; } .full-next { right: 10px; }
 .full-prev svg, .full-next svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .full-prev:hover, .full-next:hover { background: var(--accent); }
+
+/* Desktop: name in the menu bar same size as the menu (0.95rem) */
+@media (min-width: 641px) { .site-name { font-size: 0.95rem; } }
