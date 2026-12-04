@@ -331,8 +331,37 @@ if (palettes.length) {
   window.addEventListener('load', () => { if (!moved) settle(); });
 })();
 
+// Each gallery row is as tall as its tallest picture (see style.css, --row-h).
+function fitGalleryRows() {
+  document.querySelectorAll('.art-grid').forEach((grid) => {
+    const figs = [...grid.children].filter((f) => f.matches('.artwork'));
+    if (!figs.length) return;
+    const cols = getComputedStyle(grid).gridTemplateColumns.split(' ').length || 1;
+    for (let k = 0; k < figs.length; k += cols) {
+      const row = figs.slice(k, k + cols);
+      const h = Math.max(...row.map((f) => {
+        const r = parseFloat(f.querySelector('img')?.style.getPropertyValue('--r')) || 1;
+        const w = f.clientWidth;
+        return f.closest('#carnival, #monsters') || r <= 1 ? w : w / r;
+      }));
+      row.forEach((f) => f.style.setProperty('--row-h', h.toFixed(2) + 'px'));
+    }
+  });
+}
 // The thin white line around each painting appears once the picture has loaded.
 document.querySelectorAll('.art-grid .artwork > img').forEach((img) => {
+  // Shape of the picture (from its width/height), so CSS can size it; near-squares become exact squares.
+  const w = +img.getAttribute('width'), h = +img.getAttribute('height');
+  let r = w && h ? w / h : 1;
+  if (Math.abs(r - 1) < 0.04) r = 1;
+  img.style.setProperty('--r', r.toFixed(4));
   const done = () => img.classList.add('is-loaded');
   if (img.complete && img.naturalWidth) done(); else img.addEventListener('load', done, { once: true });
+
 });
+fitGalleryRows();
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(() => fitGalleryRows());
+  document.querySelectorAll('.art-grid').forEach((g) => ro.observe(g));
+}
+
