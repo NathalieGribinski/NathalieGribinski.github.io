@@ -315,3 +315,17 @@ if (palettes.length) {
     });
   });
 }
+
+// Links to one painting (e.g. /paintings/paper/#the-dewy-daisy): keep that painting
+// in view while the pictures above it finish loading and push the page down.
+(() => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (!target || !target.classList.contains('artwork')) return;
+  const settle = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
+  let moved = false;
+  const stop = () => { moved = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach((e) => window.addEventListener(e, stop, { once: true, passive: true }));
+  [0, 150, 400, 800, 1500, 2500].forEach((ms) => setTimeout(() => { if (!moved) settle(); }, ms));
+  window.addEventListener('load', () => { if (!moved) settle(); });
+})();
