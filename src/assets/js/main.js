@@ -153,30 +153,29 @@ if (artImages.length) {
       thumbs.append(b);
     });
   };
-// Second zoom: click (or tap) the enlarged painting to see it twice as big;
-// move the mouse (or drag a finger) to look around; click again to zoom back out.
-const ZOOM = 2.2;
-const stage = box.querySelector('.lightbox-stage');
+// Second zoom: click (or tap) the enlarged painting to see the whole picture
+// filling the entire screen; click it again, or the ×, or Escape to go back
+// to the painting with its title and details.
+const full = document.createElement('div');
+full.className = 'lightbox-full';
+full.hidden = true;
+full.innerHTML = '<img alt=""><button class="lightbox-close" type="button" aria-label="Back to the painting details">×</button>';
+box.append(full);
+const fullImg = full.querySelector('img');
 bigImg.tabIndex = 0;
 bigImg.setAttribute('role', 'button');
-bigImg.setAttribute('aria-label', 'Zoom in on the painting');
-const aim = (e) => {
-  const r = stage.getBoundingClientRect();
-  const x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
-  const y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
-  bigImg.style.transformOrigin = `${x}% ${y}%`;
+bigImg.setAttribute('aria-label', 'See the whole picture full screen');
+const setZoom = (on) => {
+  if (on) { fullImg.src = bigImg.currentSrc || bigImg.src; fullImg.alt = bigImg.alt; }
+  full.hidden = !on;
+  if (on) full.querySelector('button').focus();
+  else if (box.open) bigImg.focus({ preventScroll: true });
 };
-const setZoom = (on, e) => {
-  stage.classList.toggle('is-zoomed', on);
-  bigImg.style.transform = on ? `scale(${ZOOM})` : '';
-  bigImg.setAttribute('aria-label', on ? 'Zoom out' : 'Zoom in on the painting');
-  if (on && e && 'clientX' in e) aim(e);
-  if (!on) bigImg.style.transformOrigin = '';
-};
-const resetZoom = () => setZoom(false);
-bigImg.addEventListener('click', (e) => { e.stopPropagation(); setZoom(!stage.classList.contains('is-zoomed'), e); });
-bigImg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoom(!stage.classList.contains('is-zoomed')); } });
-stage.addEventListener('pointermove', (e) => { if (stage.classList.contains('is-zoomed')) aim(e); });
+const resetZoom = () => { full.hidden = true; };
+bigImg.addEventListener('click', (e) => { e.stopPropagation(); setZoom(true); });
+bigImg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setZoom(true); } });
+full.addEventListener('click', (e) => { e.stopPropagation(); setZoom(false); });
+box.addEventListener('cancel', (e) => { if (!full.hidden) { e.preventDefault(); setZoom(false); } });
 box.addEventListener('close', resetZoom);
   box.querySelector('.lightbox-close').addEventListener('click', () => box.close());
   box.addEventListener('click', (e) => { if (e.target === box || e.target.classList.contains('lightbox-inner') || e.target.classList.contains('lightbox-stage') || e.target.classList.contains('lightbox-main')) box.close(); });
