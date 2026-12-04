@@ -1056,18 +1056,23 @@ main p:has(> .button) { margin-top: 1.5rem; }
 /* Phone: paintings a bit bigger, with a smaller gap between them (they never touch) */
 @media (max-width: 600px) { .art-grid { column-gap: 10px; margin-left: -12px; margin-right: -12px; } }
 
-/* A very thin white line around each picture.
-   Paintings keep their own shape, resting on the bottom of a square space (made by ::before,
-   as wide as the card) so the titles line up. The digital animals and monsters keep their navy square. */
-.art-grid .artwork { container-type: inline-size; display: grid; grid-template-columns: 100%; }
-.art-grid .artwork::before { content: ""; grid-area: 1 / 1; height: 100cqi; }
-.art-grid .artwork > img { grid-area: 1 / 1; border: 0.5px solid #fff; box-sizing: border-box; }
-section:not(#carnival):not(#monsters) .art-grid .artwork > img {
-  align-self: end; justify-self: center;
-  width: auto; height: auto; max-width: 100%; max-height: 100cqi; aspect-ratio: auto;
+/* Gallery pictures: a very thin white line hugging each picture (drawn on top, so no side can disappear).
+   Every square picture (digital animals and monsters too) is exactly one column wide.
+   Tall pictures are one column high; wide pictures one column wide.
+   main.js sets --row-h to the tallest picture of each row, so rows of wide pictures don't leave
+   an empty band above them, and the titles in a row still line up. */
+.art-grid > .artwork { container-type: inline-size; display: grid; grid-template-columns: 100%; }
+.art-grid > .artwork::before { content: ""; grid-area: 1 / 1; height: var(--row-h, 100cqi); }
+.art-grid .artwork > img {
+  grid-area: 1 / 1; align-self: end; justify-self: center;
+  width: min(100%, calc(100cqi * var(--r, 1))); height: auto; max-width: none; max-height: none;
+  aspect-ratio: var(--r, 1); object-fit: cover;
+  border: 0; outline: 0.5px solid #fff; outline-offset: 0;
 }
-.art-grid .artwork > img:not(.is-loaded) { border-color: transparent; }
-
-/* Rows of the same category a little closer together */
+#carnival .art-grid .artwork > img, #monsters .art-grid .artwork > img { aspect-ratio: 1; width: 100%; object-fit: contain; }
+.art-grid .artwork > img:not(.is-loaded) { outline-color: transparent; }
 .art-grid { row-gap: 40px; }
 @media (max-width: 600px) { .art-grid { row-gap: 32px; } }
+/* Phone: Digital, Corporate and other text pages use the same wider grid as the painting pages,
+   so every square picture is the same size everywhere */
+@media (max-width: 600px) { .content > .art-grid { margin-left: -12px; margin-right: -12px; } }
