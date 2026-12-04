@@ -984,3 +984,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .lightbox-full[hidden] { display: none; }
 .lightbox .lightbox-full img { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; object-fit: contain; }
 .lightbox-stage img { cursor: zoom-in; }
+
+/* Phone: painting titles a bit bigger (0.85em -> 1em) */
+@media (max-width: 640px) { .artwork-title { font-size: 1em; } }
