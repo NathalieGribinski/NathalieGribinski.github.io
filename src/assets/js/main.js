@@ -205,18 +205,6 @@ box.addEventListener('close', resetZoom);
     const y = title.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + title.offsetHeight / 2;
     arrows.forEach((a) => { a.style.top = `${y}px`; });
   };
-  // On phones, grow the painting to use the empty space under the inquiry button,
-  // leaving a little room at the bottom so everything stays visible.
-  const fitImage = () => {
-    bigImg.style.maxHeight = '';
-    if (!phone.matches || !box.open || !bigImg.naturalHeight) return;
-    const last = caption.lastElementChild;
-    if (!last) return;
-    const spare = box.clientHeight - (last.getBoundingClientRect().bottom - box.getBoundingClientRect().top + box.scrollTop) - 36;
-    if (spare <= 0) return;
-    const base = bigImg.getBoundingClientRect().height;
-    bigImg.style.maxHeight = `${Math.min(base + spare, window.innerHeight * 0.75)}px`;
-  };
   // On phones the little photos stay on one line: the ones that would wrap are left out.
   const trimThumbs = () => {
     const items = [...thumbs.children];
@@ -225,7 +213,7 @@ box.addEventListener('close', resetZoom);
     const top = items[0].offsetTop;
     items.forEach((b) => { if (b.offsetTop > top + 4) b.hidden = true; });
   };
-  const layout = () => { trimThumbs(); fitImage(); placeArrows(); };
+  const layout = () => { trimThumbs(); placeArrows(); };
   bigImg.addEventListener('load', layout);
   window.addEventListener('resize', layout);
   artImages.forEach((img, i) => {
