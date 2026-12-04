@@ -200,8 +200,21 @@ box.addEventListener('close', resetZoom);
     const y = title.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + title.offsetHeight / 2;
     arrows.forEach((a) => { a.style.top = `${y}px`; });
   };
-  bigImg.addEventListener('load', placeArrows);
-  window.addEventListener('resize', placeArrows);
+  // On phones, grow the painting to use the empty space under the inquiry button,
+  // leaving a little room at the bottom so everything stays visible.
+  const fitImage = () => {
+    bigImg.style.maxHeight = '';
+    if (!phone.matches || !box.open || !bigImg.naturalHeight) return;
+    const last = caption.lastElementChild;
+    if (!last) return;
+    const spare = box.clientHeight - (last.getBoundingClientRect().bottom - box.getBoundingClientRect().top + box.scrollTop) - 36;
+    if (spare <= 0) return;
+    const base = bigImg.getBoundingClientRect().height;
+    bigImg.style.maxHeight = `${Math.min(base + spare, window.innerHeight * 0.75)}px`;
+  };
+  const layout = () => { fitImage(); placeArrows(); };
+  bigImg.addEventListener('load', layout);
+  window.addEventListener('resize', layout);
   artImages.forEach((img, i) => {
     img.tabIndex = 0;
     img.setAttribute('role', 'button');
@@ -232,7 +245,7 @@ box.addEventListener('close', resetZoom);
       box.classList.toggle('lightbox--navy', !!img.closest('#carnival, #monsters'));
       if (!box.open) box.showModal();
       current = i;
-      placeArrows();
+      layout();
     };
     opens.push(open);
     img.addEventListener('click', open);
