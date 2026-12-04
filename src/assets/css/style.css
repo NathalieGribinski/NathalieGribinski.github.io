@@ -1046,3 +1046,9 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Phone: more space between the Corporate buttons and the paintings under them */
 @media (max-width: 640px) { main p:has(> .button) + .art-grid { margin-top: 48px; } }
+
+/* Full-screen view: arrows always together at the bottom, below the picture (never on top of it) */
+.lightbox .lightbox-full img { height: calc(100vh - 72px); height: calc(100dvh - 72px - env(safe-area-inset-bottom, 0px)); align-self: flex-start; }
+.lightbox-full .full-prev, .lightbox-full .full-next { top: auto; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: none; }
+.lightbox-full .full-prev { left: calc(50% - 38px); }
+.lightbox-full .full-next { right: calc(50% - 38px); }
