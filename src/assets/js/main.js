@@ -347,6 +347,23 @@ function fitGalleryRows() {
       row.forEach((f) => f.style.setProperty('--row-h', h.toFixed(2) + 'px'));
     }
   });
+  snapGalleryPictures();
+}
+// Put every gallery picture exactly on whole screen pixels, so all four sides of its thin
+// white line always show (a line that falls between two pixels can vanish).
+function snapGalleryPictures() {
+  const dpr = window.devicePixelRatio || 1;
+  const snap = (v) => Math.round(v * dpr) / dpr;
+  const imgs = [...document.querySelectorAll('.art-grid .artwork > img')];
+  imgs.forEach((img) => { img.style.width = ''; img.style.height = ''; img.style.transform = ''; });
+  const sizes = imgs.map((img) => { const r = img.getBoundingClientRect(); return [snap(r.width), snap(r.height)]; });
+  imgs.forEach((img, i) => { img.style.width = sizes[i][0] + 'px'; img.style.height = sizes[i][1] + 'px'; });
+  const pos = imgs.map((img) => img.getBoundingClientRect());
+  imgs.forEach((img, i) => {
+    const r = pos[i];
+    const dx = snap(r.left) - r.left, dy = snap(r.top) - r.top;
+    if (Math.abs(dx) > 0.001 || Math.abs(dy) > 0.001) img.style.transform = `translate(${dx.toFixed(3)}px, ${dy.toFixed(3)}px)`;
+  });
 }
 // The thin white line around each painting appears once the picture has loaded.
 document.querySelectorAll('.art-grid .artwork > img').forEach((img) => {
