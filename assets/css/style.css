@@ -959,10 +959,8 @@ main p, .digital-text p, .lightbox-description p { margin-bottom: 0.45rem; }
 /* Footer name links home, looks the same */
 .footer-name a { color: inherit; text-decoration: none; }
 
-/* Phone: a bit more space between text and buttons */
-@media (max-width: 640px) {
-  main p:has(> .button) { margin-top: 1.25rem; }
-}
+/* More space between text and buttons (phone and desktop) */
+main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Home: closing sentence in orange */
 .statement .closing { color: var(--accent); }
