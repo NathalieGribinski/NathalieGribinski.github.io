@@ -164,12 +164,21 @@ full.innerHTML = '<img alt=""><button class="lightbox-close" type="button" aria-
   '<button class="full-next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
 box.append(full);
 const fullImg = full.querySelector('img');
+// Wide pictures leave empty space above and below: then the small arrows sit at the bottom.
+const placeFullArrows = () => {
+  if (full.hidden || !fullImg.naturalWidth) return;
+  const shownH = Math.min(full.clientHeight, full.clientWidth * fullImg.naturalHeight / fullImg.naturalWidth);
+  full.classList.toggle('arrows-bottom', (full.clientHeight - shownH) / 2 >= 44);
+};
+fullImg.addEventListener('load', placeFullArrows);
+window.addEventListener('resize', placeFullArrows);
 bigImg.tabIndex = 0;
 bigImg.setAttribute('role', 'button');
 bigImg.setAttribute('aria-label', 'See the whole picture full screen');
 const setZoom = (on) => {
   if (on) { fullImg.src = bigImg.src; fullImg.alt = bigImg.alt; }
   full.hidden = !on;
+  if (on) placeFullArrows();
   if (on) full.querySelector('button').focus();
   else if (box.open) bigImg.focus({ preventScroll: true });
 };
