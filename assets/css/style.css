@@ -951,7 +951,7 @@ html { scroll-behavior: smooth; }
 
 
 /* Less space between paragraphs (line spacing unchanged) */
-main p, .digital-text p, .lightbox-description p { margin-bottom: 0.45rem; }
+main p, .digital-text p, .lightbox-description p { margin-bottom: 0.75rem; }
 
 /* Less empty space between sections (e.g. Commissions: The Process / Timing / Request) */
 .section.content-section { padding-top: 12px !important; padding-bottom: 20px; }
