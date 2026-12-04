@@ -974,3 +974,13 @@ main p:has(> .button) { margin-top: 1.5rem; }
 /* Home: bigger painting tiles next to the text (548px -> 660px column) */
 @media (min-width: 1201px) { .home-split-grid { grid-template-columns: minmax(0, 40rem) 660px; column-gap: 56px; } }
 @media (max-width: 1200px) { .home-tiles { max-width: 660px; } }
+
+/* Second zoom: the whole picture fills the entire screen */
+.lightbox-full {
+  position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+  background: rgb(2, 2, 12); cursor: zoom-out;
+}
+.lightbox--navy .lightbox-full { background: var(--digital-navy); }
+.lightbox-full[hidden] { display: none; }
+.lightbox .lightbox-full img { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; object-fit: contain; }
+.lightbox-stage img { cursor: zoom-in; }
