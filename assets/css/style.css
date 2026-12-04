@@ -1020,3 +1020,10 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Desktop: the page you are on is orange in the menu, with a white underline */
 @media (min-width: 901px) { .site-nav a[aria-current="page"] { color: var(--accent-text); border-bottom-color: #fff; } }
+
+/* Desktop: menu on the right, next to the social media icons */
+@media (min-width: 901px) {
+  .header-inner { grid-template-columns: max-content 1fr auto; column-gap: var(--space-3); }
+  .site-nav ul { justify-content: flex-end; }
+  .social { margin-left: calc(-1 * var(--space-3) + 1rem); }
+}
