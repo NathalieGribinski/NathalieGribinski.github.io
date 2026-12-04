@@ -1052,3 +1052,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .lightbox-full .full-prev, .lightbox-full .full-next { top: auto; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: none; }
 .lightbox-full .full-prev { left: calc(50% - 38px); }
 .lightbox-full .full-next { right: calc(50% - 38px); }
+
+/* Phone: paintings a bit bigger, with a smaller gap between them (they never touch) */
+@media (max-width: 600px) { .art-grid { column-gap: 10px; margin-left: -12px; margin-right: -12px; } }
