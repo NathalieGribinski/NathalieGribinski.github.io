@@ -8,11 +8,16 @@ if (toggle && nav) {
     const open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
     nav.classList.toggle('is-open', !open);
+    document.documentElement.classList.toggle('menu-open', !open);
+  });
+  matchMedia('(min-width: 901px)').addEventListener('change', (m) => {
+    if (m.matches) { toggle.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open'); document.documentElement.classList.remove('menu-open'); }
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) {
       toggle.setAttribute('aria-expanded', 'false');
       nav.classList.remove('is-open');
+      document.documentElement.classList.remove('menu-open');
       toggle.focus();
     }
   });

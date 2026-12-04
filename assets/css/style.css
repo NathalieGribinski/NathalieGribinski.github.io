@@ -1077,3 +1077,12 @@ main p:has(> .button) { margin-top: 1.5rem; }
 /* Phone: Digital, Corporate and other text pages use the same wider grid as the painting pages,
    so every square picture is the same size everywhere */
 @media (max-width: 600px) { .content > .art-grid { margin-left: -12px; margin-right: -12px; } }
+
+/* Phone/tablet: the open menu covers the whole screen, nothing of the page shows underneath */
+@media (max-width: 900px) {
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  html.menu-open .site-header {
+    position: fixed; inset: 0; z-index: 1000; background: var(--bg);
+    overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+}
