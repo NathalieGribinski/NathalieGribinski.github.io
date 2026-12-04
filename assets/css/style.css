@@ -985,8 +985,8 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .lightbox .lightbox-full img { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; object-fit: contain; }
 .lightbox-stage img { cursor: zoom-in; }
 
-/* Phone: page titles (About, Paintings, Corporate...) 15% bigger (2rem -> 2.3rem) */
-@media (max-width: 640px) { h1 { font-size: 2.3rem; } }
+/* Phone: page titles (The Tourlicoulis Universe, About, Paintings, Corporate...) 2.3rem, then 20% smaller -> 1.84rem */
+@media (max-width: 640px) { h1 { font-size: 1.84rem; } }
 
 .lightbox-thumb[hidden] { display: none; }
 
