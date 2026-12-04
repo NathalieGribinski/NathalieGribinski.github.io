@@ -969,7 +969,7 @@ main p:has(> .button) { margin-top: 1.5rem; }
 @media (min-width: 641px) { .footer-name { font-size: 0.75rem; } }
 
 /* Phone: footer name 25% bigger (1rem -> 1.25rem) */
-@media (max-width: 640px) { .footer-name { font-size: 1.25rem; } }
+@media (max-width: 640px) { .footer-name { font-size: 1rem; } }
 
 /* Home: bigger painting tiles next to the text (548px -> 660px column) */
 @media (min-width: 1201px) { .home-split-grid { grid-template-columns: minmax(0, 40rem) 660px; column-gap: 56px; } }
