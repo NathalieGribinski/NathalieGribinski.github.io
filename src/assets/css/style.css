@@ -1011,3 +1011,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Desktop: name in the menu bar same size as the menu (0.95rem) */
 @media (min-width: 641px) { .site-name { font-size: 0.95rem; } }
+
+/* Desktop: menu a little less bold (500 -> 400) */
+@media (min-width: 901px) { .site-nav a { font-weight: 400; } }
