@@ -1030,7 +1030,7 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Digital: The Animal's Carnaval book video, after the last animal */
 .book-video { margin: 64px auto 0; max-width: 1000px; }
-.book-video video { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; background: #000; border-radius: var(--radius); }
+.book-video video { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 762; background: #000; border-radius: var(--radius); }
 @media (max-width: 600px) { .book-video { margin-top: 48px; } }
 
 /* Desktop: body text a bit smaller (17px -> 16px) */
