@@ -1014,3 +1014,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Desktop: menu a little less bold (500 -> 400) */
 @media (min-width: 901px) { .site-nav a { font-weight: 400; } }
+
+/* Phones: every picture of the same format opens at the same size */
+@media (max-width: 900px) { .lightbox-stage img { max-height: 50vh; max-height: 50svh; } }
