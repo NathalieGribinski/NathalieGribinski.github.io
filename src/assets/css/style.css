@@ -1017,3 +1017,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Phones: every picture of the same format opens at the same size */
 @media (max-width: 900px) { .lightbox-stage img { max-height: 50vh; max-height: 50svh; } }
+
+/* Desktop: the page you are on is orange in the menu, with a white underline */
+@media (min-width: 901px) { .site-nav a[aria-current="page"] { color: var(--accent-text); border-bottom-color: #fff; } }
