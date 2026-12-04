@@ -997,3 +997,14 @@ main p:has(> .button) { margin-top: 1.5rem; }
   .contact-intro h1 { grid-area: title; margin-bottom: 0; }
   .contact-intro p { grid-area: intro; }
 }
+
+/* Full-screen view: very small arrows to go straight to the next picture */
+.full-prev, .full-next {
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(234, 95, 26, 0.85); color: #fff; cursor: pointer;
+}
+.full-prev { left: 10px; } .full-next { right: 10px; }
+.full-prev svg, .full-next svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.full-prev:hover, .full-next:hover { background: var(--accent); }
