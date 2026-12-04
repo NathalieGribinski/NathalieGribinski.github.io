@@ -1050,8 +1050,8 @@ main p:has(> .button) { margin-top: 1.5rem; }
 /* Full-screen view: arrows always together at the bottom, below the picture (never on top of it) */
 .lightbox .lightbox-full img { height: calc(100vh - 72px); height: calc(100dvh - 72px - env(safe-area-inset-bottom, 0px)); align-self: flex-start; }
 .lightbox-full .full-prev, .lightbox-full .full-next { top: auto; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: none; }
-.lightbox-full .full-prev { left: calc(50% - 38px); }
-.lightbox-full .full-next { right: calc(50% - 38px); }
+.lightbox-full .full-prev { left: 16px; }
+.lightbox-full .full-next { right: 16px; }
 
 /* Phone: paintings a bit bigger, with a smaller gap between them (they never touch) */
 @media (max-width: 600px) { .art-grid { column-gap: 10px; margin-left: -12px; margin-right: -12px; } }
