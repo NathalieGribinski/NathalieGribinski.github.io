@@ -1035,3 +1035,5 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Desktop: body text a bit smaller (17px -> 16px) */
 @media (min-width: 901px) { body { font-size: 1rem; } }
+
+.book-flip { text-align: center; margin-top: 1.5rem; }
