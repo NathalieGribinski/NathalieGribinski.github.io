@@ -1136,7 +1136,7 @@ main p:has(> .button) { margin-top: 1.5rem; }
 }
 
 /* "Inquire about this piece" buttons everywhere: 90% of their previous size */
-.inquire { zoom: 0.9; }
+.inquire { zoom: 0.81; }  /* 10% smaller, then 10% smaller again */
 
 /* Paintings page: a discreet search field to find a painting by name */
 .painting-search { position: relative; max-width: 300px; margin-top: 1.25rem; }
