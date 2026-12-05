@@ -1092,3 +1092,9 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* The sentence under the page title (Corporate, Videos) is the same size as on Paintings */
 .lede { font-size: inherit; color: var(--text-muted, inherit); }
+
+/* Home, desktop: narrower text column; the four pictures fill the rest of the width */
+@media (min-width: 1201px) {
+  .home-split-grid { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); column-gap: 72px; }
+  .home-tiles { max-width: 860px; width: 100%; justify-self: end; }
+}
