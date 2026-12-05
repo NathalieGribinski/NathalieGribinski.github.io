@@ -1101,3 +1101,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Computer: more space between a button and the paintings below it (Corporate) */
 @media (min-width: 641px) { main p:has(> .button) + .art-grid { margin-top: 64px; } }
+
+/* Digital: 60px more space before "Psychedelic Monsters" (after the book button) */
+#monsters { margin-top: 60px; }
