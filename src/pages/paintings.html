@@ -5,6 +5,11 @@ nav: paintings
 <section class="page-title">
   <h1>Paintings</h1>
   <p>Original works, grouped by series. Available pieces can be inquired about directly.</p>
+  <div class="painting-search" role="search">
+    <svg class="painting-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="painting-search" type="search" placeholder="Search a painting" autocomplete="off" spellcheck="false" aria-label="Search a painting by name" aria-controls="painting-search-results" aria-expanded="false">
+    <ul id="painting-search-results" class="painting-search-results" role="listbox" hidden></ul>
+  </div>
 </section>
 
 <section class="section">

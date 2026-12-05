@@ -154,6 +154,39 @@ ruby -rjson -e '
     File.write(page, s.sub("</head>", %(<script type="application/ld+json">#{json}</script>\n</head>)))
   end' "$OUT"
 
+# Painting search (Paintings page): give every painting on the series pages an anchor
+# (/paintings/dots/#beethoven) and list them all in assets/search.json.
+ruby -rjson -e '
+  out = ARGV[0]; list = []
+  slug = ->(t) { t.downcase.gsub("&#39;", "").gsub(/&[a-z]+;/, " ").unicode_normalize(:nfd).gsub(/[^a-z0-9]+/, "-").gsub(/\A-|-\z/, "") }
+  Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
+    s = File.read(page, encoding: "UTF-8")
+    series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
+    url = page.sub(out, "").sub(/index\.html\z/, "")
+    used = s.scan(/<figure class="artwork" id="([^"]+)"/).flatten
+    n = s.gsub(%r{<figure class="artwork"( id="([^"]+)")?>(.*?)</figure>}m) do
+      whole, had, inner = $&, $2, $3
+      title = inner[%r{<span class="artwork-title">([^<]+)</span>}, 1]
+      next whole unless title
+      id = had
+      unless id
+        base = slug.(title); id = base; k = 2
+        while used.include?(id) do id = "#{base}-#{k}"; k += 1 end
+        used << id
+      end
+      img = inner[/<img src="([^"]+)"/, 1].to_s
+      sm = img.sub("/assets/img/", "/assets/img/sm/")
+      thumb = File.exist?(File.join(out, sm)) ? sm : img
+      name = title.gsub("&#39;", [0x2019].pack("U")).gsub("&amp;", "&").strip
+      list << { "t" => name, "s" => series, "u" => "#{url}##{id}", "i" => thumb }
+      had ? whole : whole.sub(%(<figure class="artwork">), %(<figure class="artwork" id="#{id}">))
+    end
+    File.write(page, n) if n != s
+  end
+  File.write(File.join(out, "assets", "search.json"), JSON.generate(list))
+  puts "search: #{list.size} paintings"
+' "$OUT"
+
 # Grids show light copies (assets/img/sm/, shortest side 600px); the enlarged
 # view still opens the full-quality original (data-full / data-gallery).
 ruby -e '

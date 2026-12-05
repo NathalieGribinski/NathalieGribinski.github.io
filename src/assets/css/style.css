@@ -1137,3 +1137,35 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* "Inquire about this piece" buttons everywhere: 90% of their previous size */
 .inquire { zoom: 0.9; }
+
+/* Paintings page: a discreet search field to find a painting by name */
+.painting-search { position: relative; max-width: 300px; margin-top: 1.25rem; }
+.painting-search-icon {
+  position: absolute; left: 0; top: 50%; width: 15px; height: 15px; transform: translateY(-50%);
+  fill: none; stroke: var(--text-muted); stroke-width: 1.8; stroke-linecap: round; opacity: 0.7; pointer-events: none;
+}
+.painting-search input {
+  width: 100%; padding: 0.45rem 0 0.45rem 24px; background: transparent; color: var(--text);
+  border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  font: 300 0.9rem var(--font-body, inherit); letter-spacing: 0.02em; -webkit-appearance: none; appearance: none;
+}
+.painting-search input::placeholder { color: var(--text-muted); opacity: 0.7; }
+.painting-search input:focus { outline: none; border-bottom-color: var(--accent-text); }
+.painting-search input::-webkit-search-cancel-button { filter: invert(0.7); }
+.painting-search-results {
+  position: absolute; z-index: 30; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px 0; list-style: none;
+  max-height: min(60vh, 420px); overflow-y: auto; min-width: 280px;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+.painting-search-results li { margin: 0; }
+.painting-search-results a {
+  display: flex; align-items: center; gap: 10px; padding: 6px 12px; color: var(--text); text-decoration: none; font-size: 0.88rem; line-height: 1.25;
+}
+.painting-search-results a:hover, .painting-search-results a[aria-selected="true"] { background: rgba(255,255,255,0.06); }
+.painting-search-results img { width: 36px; height: 36px; object-fit: cover; flex: none; border-radius: 2px; }
+.painting-search-results .ps-series { display: block; color: var(--text-muted); font-size: 0.75rem; }
+.painting-search-results .ps-none { padding: 6px 12px; color: var(--text-muted); font-size: 0.85rem; }
+@media (max-width: 600px) { .painting-search { max-width: none; } .painting-search input { font-size: 16px; } .painting-search-results { min-width: 0; } }
+/* Arriving from the search: the painting glows briefly */
+@keyframes found-glow { 0%, 60% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
+.artwork.is-found > img { animation: found-glow 2.4s ease-out; }

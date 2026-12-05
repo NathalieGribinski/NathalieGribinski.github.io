@@ -331,6 +331,7 @@ if (palettes.length) {
   const id = decodeURIComponent(location.hash.slice(1));
   const target = id && document.getElementById(id);
   if (!target || !target.classList.contains('artwork')) return;
+  target.classList.add('is-found');
   const settle = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
   let moved = false;
   const stop = () => { moved = true; };
@@ -425,3 +426,40 @@ document.querySelectorAll('.book-video').forEach((fig) => {
   v.addEventListener('click', toggle);
   v.addEventListener('volumechange', show);
 });
+
+// Paintings page: search a painting by name across all the series (list built by build.sh).
+(() => {
+  const input = document.getElementById('painting-search');
+  if (!input) return;
+  const list = document.getElementById('painting-search-results');
+  const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[\u2019']/g, '');
+  let data = null, sel = -1;
+  const load = () => data || (data = fetch('/assets/search.json').then((r) => r.json()).catch(() => []));
+  const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); sel = -1; };
+  const links = () => [...list.querySelectorAll('a')];
+  const mark = () => links().forEach((a, i) => a.setAttribute('aria-selected', String(i === sel)));
+  const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const show = async () => {
+    const q = norm(input.value.trim());
+    if (!q) { close(); return; }
+    const all = await load();
+    if (norm(input.value.trim()) !== q) return;
+    const words = q.split(/\s+/);
+    const hits = all.filter((p) => { const t = norm(p.t + ' ' + p.s); return words.every((w) => t.includes(w)); })
+      .sort((a, b) => (norm(a.t).startsWith(q) ? 0 : 1) - (norm(b.t).startsWith(q) ? 0 : 1)).slice(0, 12);
+    list.innerHTML = hits.length
+      ? hits.map((p) => `<li><a role="option" href="${p.u}"><img src="${p.i}" alt="" loading="lazy"><span>${esc(p.t)}<span class="ps-series">${esc(p.s)}</span></span></a></li>`).join('')
+      : '<li class="ps-none">No painting found</li>';
+    list.hidden = false; input.setAttribute('aria-expanded', 'true'); sel = -1;
+  };
+  input.addEventListener('focus', load);
+  input.addEventListener('input', show);
+  input.addEventListener('keydown', (e) => {
+    const a = links();
+    if (e.key === 'ArrowDown' && a.length) { e.preventDefault(); sel = (sel + 1) % a.length; mark(); a[sel].scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'ArrowUp' && a.length) { e.preventDefault(); sel = (sel - 1 + a.length) % a.length; mark(); a[sel].scrollIntoView({ block: 'nearest' }); }
+    else if (e.key === 'Enter' && a.length) { e.preventDefault(); location.href = a[Math.max(sel, 0)].href; }
+    else if (e.key === 'Escape') { input.value = ''; close(); }
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.painting-search')) close(); });
+})();
