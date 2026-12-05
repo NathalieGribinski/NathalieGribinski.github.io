@@ -387,3 +387,10 @@ if (window.ResizeObserver) {
   document.querySelectorAll('.art-grid').forEach((g) => ro.observe(g));
 }
 
+
+// Book preview video: silent loop; stays still for people who prefer less motion.
+document.querySelectorAll('.book-video video').forEach((v) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const apply = () => { if (still.matches) v.pause(); else v.play().catch(() => {}); };
+  apply(); still.addEventListener('change', apply);
+});
