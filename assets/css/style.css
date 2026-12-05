@@ -1104,3 +1104,8 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Digital: 60px more space before "Psychedelic Monsters" (after the book button) */
 #monsters { margin-top: 60px; }
+
+/* Digital: the book video is a silent moving preview (no controls); the button opens the flipbook */
+.book-video video { pointer-events: none; }
+.book-video figcaption { text-align: center; margin-top: 0.75rem; color: var(--text-muted); font-style: italic; }
+.book-flip-note { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem !important; }
