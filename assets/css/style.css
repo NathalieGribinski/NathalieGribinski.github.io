@@ -1134,3 +1134,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
   margin-top: calc(28px + env(safe-area-inset-top, 0px));
   height: calc(100vh - 100px); height: calc(100dvh - 100px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
 }
+
+/* "Inquire about this piece" buttons everywhere: 90% of their previous size */
+.inquire { zoom: 0.9; }
