@@ -1109,3 +1109,13 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .book-video video { pointer-events: none; }
 .book-video figcaption { text-align: center; margin-top: 0.75rem; color: var(--text-muted); font-style: italic; }
 .book-flip-note { text-align: center; color: var(--text-muted); font-size: 0.85rem; margin-top: 0.5rem !important; }
+
+/* Book preview: small button to turn the music on/off */
+.book-video { position: relative; }
+.book-sound {
+  position: absolute; right: 12px; top: 12px; z-index: 2;
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.75rem; border: 1px solid rgba(255,255,255,0.6); border-radius: 999px;
+  background: rgba(0,0,0,0.55); color: #fff; font: 500 0.85rem var(--font-nav); cursor: pointer;
+}
+.book-sound:hover { background: rgba(0,0,0,0.75); }

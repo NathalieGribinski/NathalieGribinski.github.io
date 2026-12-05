@@ -394,3 +394,16 @@ document.querySelectorAll('.book-video video').forEach((v) => {
   const apply = () => { if (still.matches) v.pause(); else v.play().catch(() => {}); };
   apply(); still.addEventListener('change', apply);
 });
+
+// Book preview: the "Sound on" button brings the music back (browsers only allow it after a click).
+document.querySelectorAll('.book-video').forEach((fig) => {
+  const v = fig.querySelector('video'), b = fig.querySelector('.book-sound');
+  if (!v || !b) return;
+  b.addEventListener('click', () => {
+    v.muted = !v.muted;
+    if (!v.muted) { v.volume = 1; v.play().catch(() => {}); }
+    b.setAttribute('aria-pressed', String(!v.muted));
+    b.querySelector('.book-sound-icon').textContent = v.muted ? '🔇' : '🔊';
+    b.querySelector('.book-sound-label').textContent = v.muted ? 'Sound on' : 'Sound off';
+  });
+});
