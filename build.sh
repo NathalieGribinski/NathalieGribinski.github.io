@@ -26,6 +26,7 @@ cp -R src/assets "$OUT/assets"
 rm -rf "$OUT/assets/img/_sheets"   # contact sheets used only while building the site, never shown
 cp src/_redirects "$OUT/_redirects"
 [ -f src/favicon.svg ] && cp src/favicon.svg "$OUT/favicon.svg"
+[ -f src/favicon.ico ] && cp src/favicon.ico "$OUT/favicon.ico"
 [ -f src/CNAME ] && cp src/CNAME "$OUT/CNAME"
 touch "$OUT/.nojekyll"   # tells GitHub Pages to serve files as-is
 
