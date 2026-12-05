@@ -1169,3 +1169,10 @@ main p:has(> .button) { margin-top: 1.5rem; }
 /* Arriving from the search: the painting glows briefly */
 @keyframes found-glow { 0%, 60% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 3px transparent; } }
 .artwork.is-found > img { animation: found-glow 2.4s ease-out; }
+
+/* Art Lessons: the same very thin white line around every picture (paintings and the photo) */
+.split-media .content-image img { outline: 0.5px solid #fff; outline-offset: 0; }
+/* All the thin lines (galleries and Art Lessons) look finer: a softer white */
+.art-grid .artwork > img, .split-media .content-image img { outline-color: rgba(255, 255, 255, 0.7); }
+.art-grid .artwork > img:not(.is-loaded) { outline-color: transparent; }
+.art-grid .artwork > img[src*="/paintings/boxes/"] { outline: none; }
