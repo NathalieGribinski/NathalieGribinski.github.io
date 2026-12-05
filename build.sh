@@ -187,6 +187,14 @@ ruby -rjson -e '
   puts "search: #{list.size} paintings"
 ' "$OUT"
 
+# The first row of paintings on each page loads right away (the rest loads while scrolling).
+ruby -e '
+  Dir[File.join(ARGV[0], "**", "index.html")].each do |page|
+    s = File.read(page, encoding: "UTF-8"); k = 0
+    n = s.gsub(%r{(<figure class="artwork"[^>]*>\s*<img [^>]*?)loading="lazy"}) { k += 1; k <= 4 ? %(#{$1}loading="eager" fetchpriority="high") : $& }
+    File.write(page, n) if n != s
+  end' "$OUT"
+
 # Grids show light copies (assets/img/sm/, shortest side 600px); the enlarged
 # view still opens the full-quality original (data-full / data-gallery).
 ruby -e '
