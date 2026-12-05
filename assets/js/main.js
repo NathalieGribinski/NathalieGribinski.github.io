@@ -395,15 +395,30 @@ document.querySelectorAll('.book-video video').forEach((v) => {
   apply(); still.addEventListener('change', apply);
 });
 
-// Book preview: the "Sound on" button brings the music back (browsers only allow it after a click).
+// Book preview: the "Sound on" button (or a tap on the video) turns the music on and off.
+// Browsers only allow sound after a click, so the video starts silent.
 document.querySelectorAll('.book-video').forEach((fig) => {
   const v = fig.querySelector('video'), b = fig.querySelector('.book-sound');
   if (!v || !b) return;
-  b.addEventListener('click', () => {
-    v.muted = !v.muted;
-    if (!v.muted) { v.volume = 1; v.play().catch(() => {}); }
+  const show = () => {
     b.setAttribute('aria-pressed', String(!v.muted));
     b.querySelector('.book-sound-icon').textContent = v.muted ? '🔇' : '🔊';
     b.querySelector('.book-sound-label').textContent = v.muted ? 'Sound on' : 'Sound off';
-  });
+  };
+  const toggle = (e) => {
+    e.preventDefault();
+    if (v.muted) {
+      v.muted = false; v.defaultMuted = false; v.removeAttribute('muted'); v.volume = 1;
+      v.play().catch(() => {});
+    } else {
+      // iPhone: mute, then restart playback silently from the same spot so the sound really stops.
+      const t = v.currentTime;
+      v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+      v.pause(); v.currentTime = t; v.play().catch(() => {});
+    }
+    show();
+  };
+  b.addEventListener('click', toggle);
+  v.addEventListener('click', toggle);
+  v.addEventListener('volumechange', show);
 });
