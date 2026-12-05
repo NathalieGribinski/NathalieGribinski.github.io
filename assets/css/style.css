@@ -1089,3 +1089,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
 
 /* Boxes (Miniature Worlds): no white line around the pictures */
 .art-grid .artwork > img[src*="/paintings/boxes/"] { outline: none; }
+
+/* The sentence under the page title (Corporate, Videos) is the same size as on Paintings */
+.lede { font-size: inherit; color: var(--text-muted, inherit); }
