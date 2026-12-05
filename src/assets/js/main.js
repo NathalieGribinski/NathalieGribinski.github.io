@@ -164,7 +164,7 @@ if (artImages.length) {
 const full = document.createElement('div');
 full.className = 'lightbox-full';
 full.hidden = true;
-full.innerHTML = '<img alt=""><button class="lightbox-close" type="button" aria-label="Back to the painting details">×</button>' +
+full.innerHTML = '<p class="full-title"></p><img alt=""><button class="lightbox-close" type="button" aria-label="Back to the painting details">×</button>' +
   '<button class="full-prev" type="button" aria-label="Previous painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
   '<button class="full-next" type="button" aria-label="Next painting"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
 box.append(full);
@@ -174,7 +174,10 @@ bigImg.tabIndex = 0;
 bigImg.setAttribute('role', 'button');
 bigImg.setAttribute('aria-label', 'See the whole picture full screen');
 const setZoom = (on) => {
-  if (on) { fullImg.src = bigImg.src; fullImg.alt = bigImg.alt; }
+  if (on) {
+    fullImg.src = bigImg.src; fullImg.alt = bigImg.alt;
+    full.querySelector('.full-title').textContent = caption.querySelector('.lightbox-title')?.textContent || '';
+  }
   full.hidden = !on;
   if (on) full.querySelector('button').focus();
   else if (box.open) bigImg.focus({ preventScroll: true });
