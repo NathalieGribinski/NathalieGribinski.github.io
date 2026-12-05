@@ -1086,3 +1086,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
     overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
   }
 }
+
+/* Boxes (Miniature Worlds): no white line around the pictures */
+.art-grid .artwork > img[src*="/paintings/boxes/"] { outline: none; }
