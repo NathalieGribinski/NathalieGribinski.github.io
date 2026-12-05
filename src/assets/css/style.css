@@ -1119,3 +1119,7 @@ main p:has(> .button) { margin-top: 1.5rem; }
   background: rgba(0,0,0,0.55); color: #fff; font: 500 0.85rem var(--font-nav); cursor: pointer;
 }
 .book-sound:hover { background: rgba(0,0,0,0.75); }
+
+/* Photos beside text: the top of the photo lines up with the top of the letters of the first heading */
+.about-bio > h2:first-child, .cv-text > .cv-block:first-child > h2:first-child,
+.split-text > h2:first-child, .home-split .pull-quote { text-box: trim-start cap alphabetic; }
