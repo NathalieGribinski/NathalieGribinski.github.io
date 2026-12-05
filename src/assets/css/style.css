@@ -1098,3 +1098,6 @@ main p:has(> .button) { margin-top: 1.5rem; }
   .home-split-grid { grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); column-gap: 72px; }
   .home-tiles { max-width: 860px; width: 100%; justify-self: end; }
 }
+
+/* Computer: more space between a button and the paintings below it (Corporate) */
+@media (min-width: 641px) { main p:has(> .button) + .art-grid { margin-top: 64px; } }
