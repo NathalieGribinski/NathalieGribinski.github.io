@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=635995397">
+  <link rel="stylesheet" href="/assets/css/style.css?v=806164649">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +62,11 @@
 <section class="page-title">
   <h1>Paintings</h1>
   <p>Original works, grouped by series. Available pieces can be inquired about directly.</p>
+  <div class="painting-search" role="search">
+    <svg class="painting-search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+    <input id="painting-search" type="search" placeholder="Search a painting" autocomplete="off" spellcheck="false" aria-label="Search a painting by name" aria-controls="painting-search-results" aria-expanded="false">
+    <ul id="painting-search-results" class="painting-search-results" role="listbox" hidden></ul>
+  </div>
 </section>
 
 <section class="section">
@@ -109,6 +114,6 @@
     <p class="footer-copy">© 2026 Nathalie Gribinski. All artwork and images are the property of the artist.</p>
   </div>
 </footer>
-<script src="/assets/js/main.js?v=4086920006" defer></script>
+<script src="/assets/js/main.js?v=2416999022" defer></script>
 </body>
 </html>
