@@ -54,7 +54,7 @@ inquiryBox.innerHTML = `
     <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
     <label>Message<textarea name="message" rows="5"></textarea></label>
     <p class="form-error" role="alert" hidden>Please enter your name, and check your email address if you added one.</p>
-    <p class="form-note">No email app needed: your message comes straight to me when you press Send. Add your email or phone number so I can reply.</p>
+    <p class="form-note">No email app needed: your message comes straight to me when you press Send. Please add your email or phone number so I can reply.</p>
     <button class="button" type="submit">Send inquiry</button>
     <p class="form-success" role="status" hidden>Thank you! Nathalie will get back to you soon.</p>
   </form>`;
