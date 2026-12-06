@@ -1180,3 +1180,5 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .split-media--pair { display: flex; align-items: flex-start; }
 .split-media--pair .content-image { min-width: 0; flex-basis: 0; }
 .split-media--pair .content-image img { display: block; width: 100%; height: auto; }
+/* Contact form: short line explaining how messages are sent */
+.form-note { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
