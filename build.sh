@@ -154,6 +154,38 @@ ruby -rjson -e '
     File.write(page, s.sub("</head>", %(<script type="application/ld+json">#{json}</script>\n</head>)))
   end' "$OUT"
 
+# Who the artist is (home and About) and where each page sits (all pages), for Google.
+ruby -rjson -e '
+  out = ARGV[0]; site = "https://www.nathaliegribinski.art"
+  person = { "@type" => "Person", "@id" => site + "/#artist", "name" => "Nathalie Gribinski",
+    "url" => site + "/", "image" => site + "/assets/img/nathalie-portrait.webp",
+    "jobTitle" => "Artist", "description" => "French-American contemporary abstract painter based in Chicago, creator of the Tourlicoulis universe.",
+    "address" => { "@type" => "PostalAddress", "addressLocality" => "Chicago", "addressRegion" => "IL", "addressCountry" => "US" },
+    "sameAs" => ["https://www.instagram.com/gribinskinathalie", "https://www.linkedin.com/in/nathaliegribinski/", "https://www.youtube.com/@Ngribinski"] }
+  add = lambda do |page, data|
+    s = File.read(page, encoding: "UTF-8")
+    json = JSON.generate(data).gsub("</", "<\\/")
+    File.write(page, s.sub("</head>", %(<script type="application/ld+json">#{json}</script>\n</head>)))
+  end
+  Dir[File.join(out, "**", "index.html")].each do |page|
+    s = File.read(page, encoding: "UTF-8")
+    next if s.include?(%(name="robots" content="noindex"))
+    path = page.sub(out, "").sub(/index\.html\z/, "")
+    if path == "/"
+      add.(page, { "@context" => "https://schema.org", "@graph" => [person,
+        { "@type" => "WebSite", "@id" => site + "/#website", "url" => site + "/", "name" => "Nathalie Gribinski", "publisher" => { "@id" => site + "/#artist" } }] })
+      next
+    end
+    add.(page, { "@context" => "https://schema.org" }.merge(person)) if path == "/about/"
+    h1 = s[%r{<h1[^>]*>(.*?)</h1>}m, 1].to_s.gsub(/<[^>]+>/, "").gsub(/\s+/, " ").strip
+    next if h1.empty?
+    crumbs = [["Home", "/"]]
+    crumbs << ["Paintings", "/paintings/"] if path.start_with?("/paintings/") && path != "/paintings/"
+    crumbs << [h1, path]
+    add.(page, { "@context" => "https://schema.org", "@type" => "BreadcrumbList",
+      "itemListElement" => crumbs.each_with_index.map { |(n, u), i| { "@type" => "ListItem", "position" => i + 1, "name" => n, "item" => site + u } } })
+  end' "$OUT"
+
 # Painting search (Paintings page): give every painting on the series pages an anchor
 # (/paintings/dots/#beethoven) and list them all in assets/search.json.
 ruby -rjson -e '
