@@ -26,7 +26,7 @@ if (toggle && nav) {
 // Where messages go. Paste the form service address here once (for example
 // https://formspree.io/f/abcdwxyz) and every form on the site delivers straight
 // to Nathalie's inbox. Left empty, sending opens the visitor's email app instead.
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://formspree.io/f/mgakgkbz';
 const INQUIRY_EMAIL = 'ngribinski@gmail.com';
 const sendMessage = async (data, subject, body) => {
   if (FORM_ENDPOINT) {
