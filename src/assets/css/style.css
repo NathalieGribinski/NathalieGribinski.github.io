@@ -1187,3 +1187,12 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .tourli-pair figure { margin: 0; }
 .tourli-pair img { display: block; width: 100%; height: auto; aspect-ratio: 815 / 1000; object-fit: cover; outline: 0.5px solid rgba(255, 255, 255, 0.7); outline-offset: 0; }
 .tourli-pair figcaption { margin-top: 0.5rem; font-size: 0.9rem; color: var(--text-muted); }
+/* Shop by Price page */
+.price-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-3); }
+.price-chip { font-family: var(--font-nav); font-size: 0.9rem; padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; color: var(--text); text-decoration: none; }
+.price-chip:hover { border-color: var(--accent); color: var(--accent-text); }
+.price-group { scroll-margin-top: 1rem; }
+.price-group h2 { color: var(--accent); }
+.price-count { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); margin-left: 0.5rem; }
+.artwork-series a { color: inherit; }
+.page-title p.shop-by-price { margin: var(--space-2) 0 0; }

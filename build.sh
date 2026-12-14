@@ -219,6 +219,40 @@ ruby -rjson -e '
   puts "search: #{list.size} paintings"
 ' "$OUT"
 
+# Shop by Price page (/paintings/by-price/): every painting with a price, taken from the
+# series pages, grouped into price ranges and sorted from lowest to highest.
+ruby -e '
+  out = ARGV[0]; target = File.join(out, "paintings", "by-price", "index.html"); d = [0x2013].pack("U")
+  ranges = [[0, 250, "Under $250"], [250, 500, "$250#{" " + d + " "}$500"], [500, 1000, "$500#{" " + d + " "}$1,000"],
+            [1000, 2000, "$1,000#{" " + d + " "}$2,000"], [2000, 3000, "$2,000#{" " + d + " "}$3,000"],
+            [3000, 5000, "$3,000#{" " + d + " "}$5,000"], [5000, Float::INFINITY, "$5,000 and up"]]
+  works = []
+  Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
+    next if page == target
+    s = File.read(page, encoding: "UTF-8")
+    series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
+    url = page.sub(out, "").sub(/index\.html\z/, "")
+    s.scan(%r{<figure class="artwork"(?: id="([^"]+)")?>(.*?)</figure>}m).each do |id, inner|
+      price = inner[%r{<span class="artwork-price">\$([\d,]+)</span>}, 1] or next
+      link = %(<span class="artwork-meta artwork-series">From <a href="#{url}##{id}">#{series}</a></span>)
+      inner = inner.sub(%r{(<span class="artwork-price">)}, "#{link}\n          \\1")
+      works << [price.delete(",").to_i, %(<figure class="artwork">#{inner}</figure>)]
+    end
+  end
+  nav = []; groups = []
+  ranges.each_with_index do |(lo, hi, label), i|
+    list = works.select { |p, _| p >= lo && p < hi }.sort_by { |p, _| p }
+    next if list.empty?
+    id = "price-#{i + 1}"
+    nav << %(<a class="price-chip" href="##{id}">#{label}</a>)
+    groups << %(<section class="section series-section price-group" id="#{id}">\n  <div class="container">\n    <h2>#{label} <span class="price-count">#{list.size} #{list.size == 1 ? "painting" : "paintings"}</span></h2>\n    <div class="art-grid">\n      #{list.map(&:last).join("\n      ")}\n    </div>\n  </div>\n</section>)
+  end
+  s = File.read(target, encoding: "UTF-8")
+  s = s.sub("<!--PRICE-NAV-->", %(<nav class="price-nav" aria-label="Price ranges">#{nav.join}</nav>)).sub("<!--PRICE-GROUPS-->", groups.join("\n"))
+  File.write(target, s)
+  puts "by price: #{works.size} paintings"
+' "$OUT"
+
 # The first row of paintings on each page loads right away (the rest loads while scrolling).
 ruby -e '
   Dir[File.join(ARGV[0], "**", "index.html")].each do |page|
