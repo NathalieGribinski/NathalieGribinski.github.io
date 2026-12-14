@@ -228,7 +228,7 @@ ruby -e '
             [3000, 5000, "$3,000#{" " + d + " "}$5,000"], [5000, Float::INFINITY, "$5,000 and up"]]
   works = []
   Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
-    next if page == target
+    next if page == target || page.include?("/by-year/")
     s = File.read(page, encoding: "UTF-8")
     series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
     url = page.sub(out, "").sub(/index\.html\z/, "")
@@ -253,6 +253,36 @@ ruby -e '
   s = s.sub("<!--PRICE-NAV-->", %(<nav class="price-nav" aria-label="Price ranges">#{nav.join}</nav>)).sub("<!--PRICE-GROUPS-->", groups.join("\n"))
   File.write(target, s)
   puts "by price: #{works.size} paintings"
+' "$OUT"
+
+# Browse by Year page (/paintings/by-year/): every painting from the series pages,
+# grouped by the year it was made, newest first.
+ruby -e '
+  out = ARGV[0]; target = File.join(out, "paintings", "by-year", "index.html")
+  works = Hash.new { |h, k| h[k] = [] }
+  Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
+    next if page == target || page.include?("/by-price/")
+    s = File.read(page, encoding: "UTF-8")
+    series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
+    url = page.sub(out, "").sub(/index\.html\z/, "")
+    s.scan(%r{<figure class="artwork"(?: id="([^"]+)")?>(.*?)</figure>}m).each do |id, inner|
+      year = inner.scan(%r{<span class="artwork-meta">\s*((?:19|20)\d\d)\s*</span>}).flatten.first or next
+      link = %(<span class="artwork-meta artwork-series">From <a href="#{url}##{id}">#{series}</a></span>)
+      inner = inner =~ %r{<span class="artwork-(?:price|sold)">} ? inner.sub(%r{(<span class="artwork-(?:price|sold)">)}, "#{link}\n          \\1") : inner.sub("</figcaption>", "#{link}\n        </figcaption>")
+      works[year] << %(<figure class="artwork">#{inner}</figure>)
+    end
+  end
+  years = works.keys.sort.reverse
+  up = %(\n    <p class="section-top-wrap"><a class="section-top" href="#top" aria-label="Back to top of page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></p>)
+  nav = years.map { |y| %(<a class="price-chip" href="#year-#{y}">#{y}</a>) }
+  groups = years.each_with_index.map do |y, i|
+    list = works[y]
+    %(<section class="section series-section price-group" id="year-#{y}">\n  <div class="container">\n    <h2>#{y} <span class="price-count">#{list.size} #{list.size == 1 ? "painting" : "paintings"}</span></h2>\n    <div class="art-grid">\n      #{list.join("\n      ")}\n    </div>#{i < years.size - 1 ? up : ""}\n  </div>\n</section>)
+  end
+  s = File.read(target, encoding: "UTF-8")
+  s = s.sub("<!--YEAR-NAV-->", %(<nav class="price-nav" aria-label="Years">#{nav.join}</nav>)).sub("<!--YEAR-GROUPS-->", groups.join("\n"))
+  File.write(target, s)
+  puts "by year: #{works.values.sum(&:size)} paintings"
 ' "$OUT"
 
 # The first row of paintings on each page loads right away (the rest loads while scrolling).
