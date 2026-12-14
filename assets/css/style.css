@@ -1197,3 +1197,7 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .artwork-series a { color: inherit; }
 .page-title p.shop-by-price { margin: var(--space-3) 0 0; }
 .page-title p.shop-by-price { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+/* Browse by Color: a small color dot in each button */
+.color-chip { display: inline-flex; align-items: center; gap: 0.5rem; }
+.color-dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); flex: none; }
+.color-dot--multicolor { background: conic-gradient(#d6342b, #f0a020, #f2d43a, #3aa655, #2f7fd1, #8e44ad, #e05aa0, #d6342b); }
