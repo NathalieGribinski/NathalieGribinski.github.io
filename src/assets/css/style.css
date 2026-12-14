@@ -1195,4 +1195,4 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .price-group h2 { color: var(--accent); }
 .price-count { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); margin-left: 0.5rem; }
 .artwork-series a { color: inherit; }
-.page-title p.shop-by-price { margin: var(--space-2) 0 0; }
+.page-title p.shop-by-price { margin: var(--space-3) 0 0; }
