@@ -228,7 +228,7 @@ ruby -e '
             [3000, 5000, "$3,000#{" " + d + " "}$5,000"], [5000, Float::INFINITY, "$5,000 and up"]]
   works = []
   Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
-    next if page == target || page.include?("/by-year/")
+    next if page == target || page.include?("/by-year/") || page.include?("/by-color/")
     s = File.read(page, encoding: "UTF-8")
     series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
     url = page.sub(out, "").sub(/index\.html\z/, "")
@@ -261,7 +261,7 @@ ruby -e '
   out = ARGV[0]; target = File.join(out, "paintings", "by-year", "index.html")
   works = Hash.new { |h, k| h[k] = [] }
   Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
-    next if page == target || page.include?("/by-price/")
+    next if page == target || page.include?("/by-price/") || page.include?("/by-color/")
     s = File.read(page, encoding: "UTF-8")
     series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
     url = page.sub(out, "").sub(/index\.html\z/, "")
@@ -284,6 +284,45 @@ ruby -e '
   File.write(target, s)
   puts "by year: #{works.values.sum(&:size)} paintings"
 ' "$OUT"
+
+# Browse by Color page (/paintings/by-color/): every painting grouped by its main colors.
+# The colors come from src/assets/data/painting-colors.json (made by tools/painting-colors.py);
+# a painting not in that list yet shows under Multicolor.
+ruby -rjson -e '
+  out = ARGV[0]; target = File.join(out, "paintings", "by-color", "index.html")
+  colors = JSON.parse(File.read(ARGV[1]))
+  groups_def = [["blues", "Blues &amp; Greens", %w[blue green purple], "#2f7fd1"],
+                ["reds", "Reds &amp; Pinks", %w[red pink], "#d6342b"],
+                ["warm", "Oranges &amp; Yellows", %w[orange yellow], "#f0a020"],
+                ["multicolor", "Multicolor", %w[multicolor], nil],
+                ["black-white", "Black &amp; White", %w[black-white], "#f5f3ef"]]
+  works = Hash.new { |h, k| h[k] = [] }
+  Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
+    next if page == target || page.include?("/by-price/") || page.include?("/by-year/")
+    s = File.read(page, encoding: "UTF-8")
+    series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
+    url = page.sub(out, "").sub(/index\.html\z/, "")
+    s.scan(%r{<figure class="artwork"(?: id="([^"]+)")?>(.*?)</figure>}m).each do |id, inner|
+      src = inner[/<img src="([^"?]+)/, 1] or next
+      fam = colors[src] || "multicolor"
+      key = groups_def.find { |g| g[2].include?(fam) }[0]
+      link = %(<span class="artwork-meta artwork-series">From <a href="#{url}##{id}">#{series}</a></span>)
+      inner = inner =~ %r{<span class="artwork-(?:price|sold)">} ? inner.sub(%r{(<span class="artwork-(?:price|sold)">)}, "#{link}\n          \\1") : inner.sub("</figcaption>", "#{link}\n        </figcaption>")
+      works[key] << %(<figure class="artwork">#{inner}</figure>)
+    end
+  end
+  used = groups_def.select { |g| works[g[0]].any? }
+  up = %(\n    <p class="section-top-wrap"><a class="section-top" href="#top" aria-label="Back to top of page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></p>)
+  nav = used.map { |k, label, _, c| %(<a class="price-chip color-chip" href="#color-#{k}"><span class="color-dot color-dot--#{k}"#{c ? %( style="background:#{c}") : ""}></span>#{label}</a>) }
+  groups = used.each_with_index.map do |(k, label), i|
+    list = works[k]
+    %(<section class="section series-section price-group" id="color-#{k}">\n  <div class="container">\n    <h2>#{label} <span class="price-count">#{list.size} #{list.size == 1 ? "painting" : "paintings"}</span></h2>\n    <div class="art-grid">\n      #{list.join("\n      ")}\n    </div>#{i < used.size - 1 ? up : ""}\n  </div>\n</section>)
+  end
+  s = File.read(target, encoding: "UTF-8")
+  s = s.sub("<!--COLOR-NAV-->", %(<nav class="price-nav" aria-label="Colors">#{nav.join}</nav>)).sub("<!--COLOR-GROUPS-->", groups.join("\n"))
+  File.write(target, s)
+  puts "by color: #{works.values.sum(&:size)} paintings"
+' "$OUT" src/assets/data/painting-colors.json
 
 # The first row of paintings on each page loads right away (the rest loads while scrolling).
 ruby -e '
