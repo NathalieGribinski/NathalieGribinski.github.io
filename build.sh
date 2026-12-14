@@ -247,6 +247,8 @@ ruby -e '
     nav << %(<a class="price-chip" href="##{id}">#{label}</a>)
     groups << %(<section class="section series-section price-group" id="#{id}">\n  <div class="container">\n    <h2>#{label} <span class="price-count">#{list.size} #{list.size == 1 ? "painting" : "paintings"}</span></h2>\n    <div class="art-grid">\n      #{list.map(&:last).join("\n      ")}\n    </div>\n  </div>\n</section>)
   end
+  up = %(\n    <p class="section-top-wrap"><a class="section-top" href="#top" aria-label="Back to top of page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></p>)
+  groups = groups.each_with_index.map { |g, i| i < groups.size - 1 ? g.sub("\n    </div>\n  </div>\n</section>", "\n    </div>#{up}\n  </div>\n</section>") : g }
   s = File.read(target, encoding: "UTF-8")
   s = s.sub("<!--PRICE-NAV-->", %(<nav class="price-nav" aria-label="Price ranges">#{nav.join}</nav>)).sub("<!--PRICE-GROUPS-->", groups.join("\n"))
   File.write(target, s)
