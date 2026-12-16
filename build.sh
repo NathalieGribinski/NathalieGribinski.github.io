@@ -333,7 +333,7 @@ ruby -e '
           ["large", 36, "Large", "over 24, up to 36 in, for a bedroom or an office"],
           ["extra-large", 48, "Extra Large", "over 36, up to 48 in, for above a sofa"],
           ["monumental", Float::INFINITY, "Monumental", "over 48 in, for a big wall or a lobby"],
-          ["on-request", nil, "Size on Request", "ask me for the dimensions"]]
+          ["other", nil, "Other Works", "size not listed"]]
   works = Hash.new { |h, k| h[k] = [] }
   Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
     next if page.include?("/paintings/by-")
@@ -341,10 +341,10 @@ ruby -e '
     series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
     url = page.sub(out, "").sub(/index\.html\z/, "")
     s.scan(%r{<figure class="artwork"(?: id="([^"]+)")?>(.*?)</figure>}m).each do |id, inner|
-      dims = inner.scan(%r{<span class="artwork-meta">([^<]*)</span>}).flatten.map { |m| m.tr([0xd7].pack("U"), "x").match(/(\d[\d.]*)\s*(?:in|")?\s*[xX]\s*(\d[\d.]*)/) }.compact.first
+      dims = inner.scan(%r{<span class="artwork-meta">([^<]*)</span>}).flatten.map { |m| m.tr([0xd7].pack("U"), "x").match(/(\d+(?:\.\d+)?)[^\dx]{0,12}x\s*(\d+(?:\.\d+)?)/i) }.compact.first
       long = dims ? [dims[1].to_f, dims[2].to_f].max : nil
       area = dims ? dims[1].to_f * dims[2].to_f : 0
-      key = long ? defs.find { |d| d[1] && long <= d[1] }[0] : "on-request"
+      key = long ? defs.find { |d| d[1] && long <= d[1] }[0] : "other"
       link = %(<span class="artwork-meta artwork-series">From <a href="#{url}##{id}">#{series}</a></span>)
       inner = inner =~ %r{<span class="artwork-(?:price|sold)">} ? inner.sub(%r{(<span class="artwork-(?:price|sold)">)}, "#{link}\n          \\1") : inner.sub("</figcaption>", "#{link}\n        </figcaption>")
       works[key] << [long || 0, area, works[key].size, %(<figure class="artwork">#{inner}</figure>)]
