@@ -10,7 +10,13 @@ nav: paintings
     <input id="painting-search" type="search" placeholder="Search a painting" autocomplete="off" spellcheck="false" aria-label="Search a painting by name" aria-controls="painting-search-results" aria-expanded="false">
     <ul id="painting-search-results" class="painting-search-results" role="listbox" hidden></ul>
   </div>
-  <p class="shop-by-price"><a class="button" href="/paintings/by-price/">Shop by Price →</a> <a class="button" href="/paintings/by-year/">Browse by Year →</a> <a class="button" href="/paintings/by-color/">Browse by Color →</a></p>
+  <nav class="browse-by" aria-label="Browse paintings by">
+    <span>Browse by:</span>
+    <a class="price-chip browse-by-price" href="/paintings/by-price/">Price</a>
+    <a class="price-chip" href="/paintings/by-year/">Year</a>
+    <a class="price-chip" href="/paintings/by-color/">Color</a>
+    <a class="price-chip" href="/paintings/by-size/">Size</a>
+  </nav>
 </section>
 
 <section class="section">

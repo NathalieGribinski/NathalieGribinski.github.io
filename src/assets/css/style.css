@@ -1195,9 +1195,12 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .price-group h2 { color: var(--accent); }
 .price-count { font-size: 0.9rem; font-weight: 400; color: var(--text-muted); margin-left: 0.5rem; }
 .artwork-series a { color: inherit; }
-.page-title p.shop-by-price { margin: var(--space-3) 0 0; }
-.page-title p.shop-by-price { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 /* Browse by Color: a small color dot in each button */
 .color-chip { display: inline-flex; align-items: center; gap: 0.5rem; }
 .color-dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.5); flex: none; }
 .color-dot--multicolor { background: conic-gradient(#d6342b, #f0a020, #f2d43a, #3aa655, #2f7fd1, #8e44ad, #e05aa0, #d6342b); }
+/* Paintings page: Browse by Price, Year, Color, Size on one line (Price stands out) */
+.browse-by { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: var(--space-3); font-family: var(--font-nav); font-size: 0.95rem; }
+.browse-by > span { color: var(--text-muted); margin-right: 0.25rem; }
+.browse-by-price, .browse-by-price:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+@media (max-width: 600px) { .browse-by { gap: 0.4rem; flex-wrap: nowrap; } .browse-by .price-chip { padding: 0.4rem 0.7rem; } .browse-by > span { white-space: nowrap; margin-right: 0; } }
