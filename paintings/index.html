@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap">
-  <link rel="stylesheet" href="/assets/css/style.css?v=2561013215">
+  <link rel="stylesheet" href="/assets/css/style.css?v=2430256624">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.nathaliegribinski.art/"},{"@type":"ListItem","position":2,"name":"Paintings","item":"https://www.nathaliegribinski.art/paintings/"}]}</script>
 </head>
 <body>
@@ -68,7 +68,13 @@
     <input id="painting-search" type="search" placeholder="Search a painting" autocomplete="off" spellcheck="false" aria-label="Search a painting by name" aria-controls="painting-search-results" aria-expanded="false">
     <ul id="painting-search-results" class="painting-search-results" role="listbox" hidden></ul>
   </div>
-  <p class="shop-by-price"><a class="button" href="/paintings/by-price/">Shop by Price →</a> <a class="button" href="/paintings/by-year/">Browse by Year →</a> <a class="button" href="/paintings/by-color/">Browse by Color →</a></p>
+  <nav class="browse-by" aria-label="Browse paintings by">
+    <span>Browse by:</span>
+    <a class="price-chip browse-by-price" href="/paintings/by-price/">Price</a>
+    <a class="price-chip" href="/paintings/by-year/">Year</a>
+    <a class="price-chip" href="/paintings/by-color/">Color</a>
+    <a class="price-chip" href="/paintings/by-size/">Size</a>
+  </nav>
 </section>
 
 <section class="section">
