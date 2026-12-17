@@ -9,7 +9,7 @@
   --text: #f5f3ef;        /* main text */
   --text-muted: #c9c5bd;  /* secondary text */
   --accent: #ea5f1a;      /* signature orange: name, large headings, buttons */
-  --accent-text: #f2803f; /* lighter orange for small text on dark (passes contrast) */
+  --accent-text: var(--accent); /* same orange everywhere, as asked by the artist */
   --on-accent: #ffffff;   /* text on orange buttons: white */
 
   /* Fonts */
