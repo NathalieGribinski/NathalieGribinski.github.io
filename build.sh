@@ -161,7 +161,7 @@ ruby -rjson -e '
     "url" => site + "/", "image" => site + "/assets/img/nathalie-portrait.webp",
     "jobTitle" => "Artist", "description" => "French-American contemporary abstract painter based in Chicago, creator of the Tourlicoulis universe.",
     "address" => { "@type" => "PostalAddress", "addressLocality" => "Chicago", "addressRegion" => "IL", "addressCountry" => "US" },
-    "sameAs" => ["https://www.instagram.com/gribinskinathalie", "https://www.linkedin.com/in/nathaliegribinski/", "https://www.youtube.com/@Ngribinski"] }
+    "sameAs" => ["https://www.instagram.com/gribinskinathalie", "https://www.youtube.com/@Ngribinski", "https://www.tiktok.com/@gribinskinathalie"] }
   add = lambda do |page, data|
     s = File.read(page, encoding: "UTF-8")
     json = JSON.generate(data).gsub("</", "<\\/")
