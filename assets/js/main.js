@@ -329,11 +329,15 @@ if (palettes.length) {
 
 // Links to one painting (e.g. /paintings/paper/#the-dewy-daisy): keep that painting
 // in view while the pictures above it finish loading and push the page down.
+// With ?open= (e.g. /paintings/tourlicoulis/?open=conversations, for links in a PDF)
+// the painting also opens enlarged with its details.
 (() => {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const openId = new URLSearchParams(location.search).get('open');
+  const id = openId || decodeURIComponent(location.hash.slice(1));
   const target = id && document.getElementById(id);
   if (!target || !target.classList.contains('artwork')) return;
   target.classList.add('is-found');
+  if (openId) target.querySelector('img')?.click();
   const settle = () => target.scrollIntoView({ block: 'start', behavior: 'instant' });
   let moved = false;
   const stop = () => { moved = true; };
