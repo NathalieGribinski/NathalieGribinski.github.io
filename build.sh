@@ -132,8 +132,8 @@ ruby -rjson -e '
       f.scan(%r{<span class="artwork-meta">([^<]+)</span>}).flatten.map(&:strip).each do |m|
         if m =~ /\A(?:19|20)\d\d\z/ then a["dateCreated"] = m
         elsif m =~ /\A([\d.]+)\s*[x\u00d7]\s*([\d.]+)(?:\s*[x\u00d7]\s*([\d.]+))?\s*in/
-          a["height"] = { "@type" => "Distance", "name" => "#{$1} in" }
-          a["width"] = { "@type" => "Distance", "name" => "#{$2} in" }
+          a["height"] = { "@type" => "Distance", "name" => "#{$2} in" }
+          a["width"] = { "@type" => "Distance", "name" => "#{$1} in" }
         elsif m =~ /\b(canvas|paper|board|panel|wood)\b/i
           a["artMedium"] = m
           a["artworkSurface"] = $1.downcase
