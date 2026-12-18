@@ -329,7 +329,7 @@ if (palettes.length) {
 
 // Links to one painting (e.g. /paintings/paper/#the-dewy-daisy): keep that painting
 // in view while the pictures above it finish loading and push the page down.
-// With ?open= (e.g. /paintings/tourlicoulis/?open=conversations, for links in a PDF)
+// With ?open= (e.g. /paintings/dots/?open=conversations, for links in a PDF)
 // the painting also opens enlarged with its details.
 (() => {
   const openId = new URLSearchParams(location.search).get('open');
