@@ -370,6 +370,12 @@ ruby -e '
     File.write(page, n) if n != s
   end' "$OUT"
 
+# Warn when a light copy was made from an older version of its picture (fix: tools/small-copies.py).
+ruby -rjson -rdigest -e '
+  note = JSON.parse(File.read("src/assets/data/small-copies.json"))
+  old = Dir["src/assets/img/{commissions,corporate,digital,paintings}/**/*.webp"].reject { |p| note[p.sub("src/", "")] == Digest::MD5.file(p).hexdigest }
+  puts "WARNING: #{old.size} light copies out of date, run tools/small-copies.py: #{old.first(5).join(" ")}" if old.any?'
+
 # Grids show light copies (assets/img/sm/, shortest side 600px); the enlarged
 # view still opens the full-quality original (data-full / data-gallery).
 ruby -e '
