@@ -332,7 +332,9 @@ if (palettes.length) {
 // With ?open= (e.g. /paintings/dots/?open=conversations, for links in a PDF)
 // the painting also opens enlarged with its details.
 (() => {
-  const openId = new URLSearchParams(location.search).get('open');
+  const renamed = { starburth: 'starbirth' };  // old links keep working after a title is corrected
+  const asked = new URLSearchParams(location.search).get('open');
+  const openId = renamed[asked] || asked;
   const id = openId || decodeURIComponent(location.hash.slice(1));
   const target = id && document.getElementById(id);
   if (!target || !target.classList.contains('artwork')) return;
