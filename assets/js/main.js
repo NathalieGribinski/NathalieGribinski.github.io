@@ -136,6 +136,7 @@ if (artImages.length) {
   // Extra photos (other views, details) listed in data-gallery="url url ...".
   const showThumbs = (img, title) => {
     thumbs.innerHTML = '';
+    thumbs.scrollLeft = 0;
     const extra = (img.dataset.gallery || '').split(' ').filter(Boolean);
     const extraSm = (img.dataset.gallerySm || '').split(' ').filter(Boolean);
     thumbs.hidden = extra.length === 0;
@@ -156,6 +157,7 @@ if (artImages.length) {
         bigImg.src = src;
         thumbs.querySelectorAll('[aria-current]').forEach((x) => x.removeAttribute('aria-current'));
         b.setAttribute('aria-current', 'true');
+        b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
       });
       thumbs.append(b);
     });
@@ -216,15 +218,7 @@ box.addEventListener('close', resetZoom);
     const y = title.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop + title.offsetHeight / 2;
     arrows.forEach((a) => { a.style.top = `${y}px`; });
   };
-  // On phones the little photos stay on one line: the ones that would wrap are left out.
-  const trimThumbs = () => {
-    const items = [...thumbs.children];
-    items.forEach((b) => { b.hidden = false; });
-    if (!phone.matches || !box.open || items.length < 2) return;
-    const top = items[0].offsetTop;
-    items.forEach((b) => { if (b.offsetTop > top + 4) b.hidden = true; });
-  };
-  const layout = () => { trimThumbs(); placeArrows(); };
+  const layout = () => placeArrows();
   bigImg.addEventListener('load', layout);
   window.addEventListener('resize', layout);
   artImages.forEach((img, i) => {

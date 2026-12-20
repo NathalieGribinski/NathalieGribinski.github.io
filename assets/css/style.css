@@ -989,7 +989,20 @@ main p:has(> .button) { margin-top: 1.5rem; }
    the painting series pages (The Tourlicoulis Universe, Flowers, Dots...) smaller, 1.84rem */
 @media (max-width: 640px) { h1 { font-size: 2.2rem; } main:has(.series-section) h1 { font-size: 1.84rem; } }
 
-.lightbox-thumb[hidden] { display: none; }
+/* Little photos: the picture fills its square, no grey around it */
+.lightbox-thumbs .lightbox-thumb { background: none; flex: none; }
+.lightbox-thumbs .lightbox-thumb img { object-fit: cover; max-width: none; }
+/* Phones: one line that slides with the finger, so every photo can be reached */
+@media (max-width: 900px) {
+  .lightbox-main { min-width: 0; }
+  .lightbox-thumbs {
+    flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; max-width: 100%;
+    scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .lightbox-thumbs::-webkit-scrollbar { display: none; }
+  .lightbox-thumbs .lightbox-thumb:first-child { margin-left: auto; }
+  .lightbox-thumbs .lightbox-thumb:last-child { margin-right: auto; }
+}
 
 /* Phones: the word "Contact" above the photo */
 @media (max-width: 900px) {
