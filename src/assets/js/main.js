@@ -79,6 +79,7 @@ document.addEventListener('click', (e) => {
   inquiryForm.page.value = location.href;
   inquiryForm.message.value = `Hello Nathalie,\n\nI'm interested in "${title}". Could you tell me more about its availability and price?\n\nThank you`;
   inquiryBox.showModal();
+  window.countEvent?.('inquiry_open', { painting: title });
   inquiryForm.name.focus();
 });
 inquiryForm.addEventListener('submit', async (e) => {
@@ -92,6 +93,7 @@ inquiryForm.addEventListener('submit', async (e) => {
   if (await sendMessage(data, subject, body)) {
     inquiryForm.querySelector('.form-success').hidden = false;
     inquiryForm.querySelector('button[type=submit]').hidden = true;
+    window.countEvent?.('generate_lead', { painting: data.get('painting') });
   }
 });
 document.querySelectorAll('.inquire[data-title]').forEach((link) => {
@@ -111,7 +113,7 @@ if (contactForm) {
     const name = `${data.get('first_name')} ${data.get('last_name')}`.trim();
     const subject = `Message from ${name} (nathaliegribinski.art)`;
     const body = `${data.get('message')}\n\n${name}\n${data.get('email')}\n${data.get('phone')}`;
-    if (await sendMessage(data, subject, body)) { contactForm.reset(); ok.hidden = false; }
+    if (await sendMessage(data, subject, body)) { contactForm.reset(); ok.hidden = false; window.countEvent?.('generate_lead', { painting: 'Contact page' }); }
   });
 }
 
@@ -250,6 +252,11 @@ box.addEventListener('close', resetZoom);
       // Digital illustrations open on their own navy background.
       box.classList.toggle('lightbox--navy', !!img.closest('#carnival, #monsters'));
       if (!box.open) box.showModal();
+      // For Google Analytics: which painting was opened, its series and price.
+      const item = { item_id: title, item_name: title, item_category: (fig.querySelector('.artwork-series a') || document.querySelector('h1'))?.textContent.trim() || '' };
+      const amount = price && Number(price.textContent.replace(/[^\d.]/g, ''));
+      if (amount) item.price = amount;
+      window.countEvent?.('view_item', { currency: 'USD', value: amount || 0, items: [item] });
       current = i;
       layout();
     };

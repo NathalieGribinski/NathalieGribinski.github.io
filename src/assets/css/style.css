@@ -1217,3 +1217,18 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .browse-by > span { color: var(--text-muted); margin-right: 0.25rem; }
 .browse-by-price, .browse-by-price:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
 @media (max-width: 600px) { .browse-by { gap: 0.4rem; flex-wrap: nowrap; } .browse-by .price-chip { padding: 0.4rem 0.7rem; } .browse-by > span { white-space: nowrap; margin-right: 0; } }
+
+/* Small question about counting visits (shown only to visitors in Europe) */
+.visit-ask {
+  position: fixed; z-index: 900; left: 16px; bottom: 16px; max-width: 360px; padding: 16px 18px;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius);
+}
+.visit-ask p { margin: 0 0 12px; font-size: 0.9rem; line-height: 1.5; }
+.visit-ask div, .visit-choice { display: flex; gap: 10px; }
+.visit-ask button, .visit-choice button {
+  font: inherit; font-size: 0.9rem; color: var(--text); background: none; cursor: pointer;
+  min-height: 44px; padding: 0 20px; border: 1px solid var(--text-muted); border-radius: var(--radius);
+}
+.visit-ask div button { flex: 1; }
+.visit-ask button:hover, .visit-choice button:hover { border-color: var(--accent); }
+@media (max-width: 640px) { .visit-ask { left: 12px; right: 12px; bottom: 12px; max-width: none; } }

@@ -42,7 +42,8 @@ grep -v '^#' src/_redirects | while read -r from to _code; do
 <link rel="canonical" href="https://www.nathaliegribinski.art$to">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=$to">
-<script>location.replace("$to" + location.hash)</script>
+<script>try { if (document.referrer) sessionStorage.setItem("came-from", document.referrer) } catch (e) {}
+location.replace("$to" + location.hash)</script>
 </head><body><p>This page has moved to <a href="$to">$to</a>.</p></body></html>
 EOF
 done
@@ -51,6 +52,7 @@ HEAD=$(cat src/layout/head.html)
 # Version tags: change whenever the file changes, so browsers fetch the new one right away.
 CSS_V=$(cksum < src/assets/css/style.css | cut -d' ' -f1)
 JS_V=$(cksum < src/assets/js/main.js | cut -d' ' -f1)
+VISITS_V=$(cksum < src/assets/js/visits.js | cut -d' ' -f1)
 HEAD=${HEAD//\/assets\/css\/style.css/\/assets\/css\/style.css?v=$CSS_V}
 HEADER=$(cat src/layout/header.html)
 FOOTER=$(cat src/layout/footer.html)
@@ -100,6 +102,7 @@ for page in src/pages/*.html; do
     echo "$body"
     echo '</main>'
     echo "$footer"
+    echo "<script src=\"/assets/js/visits.js?v=$VISITS_V\" defer></script>"
     echo "<script src=\"/assets/js/main.js?v=$JS_V\" defer></script>"
     echo '</body>'
     echo '</html>'
