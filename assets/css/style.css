@@ -1232,3 +1232,23 @@ main p:has(> .button) { margin-top: 1.5rem; }
 .visit-ask div button { flex: 1; }
 .visit-ask button:hover, .visit-choice button:hover { border-color: var(--accent); }
 @media (max-width: 640px) { .visit-ask { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+
+/* Commissions page: Zoé's photo and drawing open full screen */
+.tourli-pair img { cursor: zoom-in; }
+.picture-zoom {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0;
+  background: rgb(2, 2, 12); color: var(--text); cursor: zoom-out;
+}
+.picture-zoom::backdrop { background: rgb(2, 2, 12); }
+.picture-zoom[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.picture-zoom img { max-width: 100%; max-height: calc(100dvh - 110px); object-fit: contain; }
+.picture-zoom-caption { margin: 12px 0 0; font-size: 0.95rem; color: var(--text-muted); }
+.picture-zoom .full-prev, .picture-zoom .full-next { position: absolute; top: auto; transform: none; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); width: 36px; height: 36px; }
+.picture-zoom .full-prev { left: 16px; }
+.picture-zoom .full-next { right: 16px; }
+@media (min-width: 901px) {
+  .picture-zoom img { max-height: calc(100dvh - 80px); }
+  .picture-zoom .full-prev, .picture-zoom .full-next { bottom: auto; top: 50%; transform: translateY(-50%); }
+  .picture-zoom .full-prev { left: 24px; }
+  .picture-zoom .full-next { right: 24px; }
+}

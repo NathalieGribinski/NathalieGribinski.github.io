@@ -472,3 +472,38 @@ document.querySelectorAll('.book-video').forEach((fig) => {
   });
   document.addEventListener('click', (e) => { if (!e.target.closest('.painting-search')) close(); });
 })();
+
+// Commissions page: click Zoé's photo or drawing to see it full screen; arrows go from one to the other.
+(() => {
+  const pics = [...document.querySelectorAll('.tourli-pair img')];
+  if (!pics.length) return;
+  const zoom = document.createElement('dialog');
+  zoom.className = 'picture-zoom';
+  zoom.setAttribute('aria-label', 'Enlarged picture');
+  zoom.innerHTML = '<img alt=""><p class="picture-zoom-caption"></p>' +
+    '<button class="lightbox-close" type="button" aria-label="Close">×</button>' +
+    '<button class="full-prev" type="button" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+    '<button class="full-next" type="button" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+  document.body.append(zoom);
+  const big = zoom.querySelector('img'), cap = zoom.querySelector('.picture-zoom-caption');
+  let at = 0;
+  const show = (i) => {
+    at = (i + pics.length) % pics.length;
+    const p = pics[at];
+    big.src = p.dataset.full || p.src; big.alt = p.alt;
+    cap.textContent = p.closest('figure')?.querySelector('figcaption')?.textContent || '';
+    if (!zoom.open) zoom.showModal();
+  };
+  pics.forEach((p, i) => {
+    p.tabIndex = 0; p.setAttribute('role', 'button');
+    p.addEventListener('click', () => show(i));
+    p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(i); } });
+  });
+  zoom.querySelector('.full-prev').addEventListener('click', (e) => { e.stopPropagation(); show(at - 1); });
+  zoom.querySelector('.full-next').addEventListener('click', (e) => { e.stopPropagation(); show(at + 1); });
+  zoom.addEventListener('click', () => zoom.close());   // a click anywhere else closes it
+  zoom.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+  });
+})();
