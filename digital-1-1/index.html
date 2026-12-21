@@ -4,5 +4,6 @@
 <link rel="canonical" href="https://www.nathaliegribinski.art/shipping/">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=/shipping/">
-<script>location.replace("/shipping/" + location.hash)</script>
+<script>try { if (document.referrer) sessionStorage.setItem("came-from", document.referrer) } catch (e) {}
+location.replace("/shipping/" + location.hash)</script>
 </head><body><p>This page has moved to <a href="/shipping/">/shipping/</a>.</p></body></html>

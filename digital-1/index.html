@@ -4,5 +4,6 @@
 <link rel="canonical" href="https://www.nathaliegribinski.art/cv/">
 <meta name="robots" content="noindex">
 <meta http-equiv="refresh" content="0; url=/cv/">
-<script>location.replace("/cv/" + location.hash)</script>
+<script>try { if (document.referrer) sessionStorage.setItem("came-from", document.referrer) } catch (e) {}
+location.replace("/cv/" + location.hash)</script>
 </head><body><p>This page has moved to <a href="/cv/">/cv/</a>.</p></body></html>
