@@ -1252,3 +1252,7 @@ main p:has(> .button) { margin-top: 1.5rem; }
   .picture-zoom .full-prev { left: 24px; }
   .picture-zoom .full-next { right: 24px; }
 }
+
+/* Paintings page: one or two sentences under each series name */
+.tile-text { display: block; margin-top: 0.5rem; max-width: 22rem; font-size: 0.9rem; line-height: 1.5; color: var(--text-muted); }
+@media (max-width: 640px) { .tile-text { font-size: 0.8rem; } }
