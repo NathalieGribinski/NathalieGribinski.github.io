@@ -371,7 +371,7 @@ ruby -e '
   out = ARGV[0]; target = File.join(out, "paintings", "by-format", "index.html")
   defs = [["square", "Square"], ["horizontal", "Horizontal"], ["vertical", "Vertical"]]
   # Square in every photo, although the listed size is not.
-  fixed = { "in-the-myst-of-fire" => "square", "locked-down" => "square" }
+  fixed = { "locked-down" => "square" }
   works = Hash.new { |h, k| h[k] = [] }
   Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
     next if page.include?("/paintings/by-")
