@@ -370,8 +370,6 @@ ruby -e '
 ruby -e '
   out = ARGV[0]; target = File.join(out, "paintings", "by-format", "index.html")
   defs = [["square", "Square"], ["horizontal", "Horizontal"], ["vertical", "Vertical"]]
-  # Square in every photo, although the listed size is not.
-  fixed = { "locked-down" => "square" }
   works = Hash.new { |h, k| h[k] = [] }
   Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
     next if page.include?("/paintings/by-")
@@ -382,7 +380,7 @@ ruby -e '
       dims = inner.scan(%r{<span class="artwork-meta">([^<]*)</span>}).flatten.map { |m| m.tr([0xd7].pack("U"), "x").match(/(\d+(?:\.\d+)?)[^\dx]{0,12}x\s*(\d+(?:\.\d+)?)/i) }.compact.first
       w, h = dims ? [dims[1].to_f, dims[2].to_f] : [inner[/ width="(\d+)"/, 1].to_f, inner[/ height="(\d+)"/, 1].to_f]
       abort "by format: no size and no picture size for #{id}" unless w > 0 && h > 0
-      key = fixed[id] || (w / h > 1.06 ? "horizontal" : h / w > 1.06 ? "vertical" : "square")
+      key = w / h > 1.06 ? "horizontal" : h / w > 1.06 ? "vertical" : "square"
       link = %(<span class="artwork-meta artwork-series">From <a href="#{url}##{id}">#{series}</a></span>)
       inner = inner =~ %r{<span class="artwork-(?:price|sold)">} ? inner.sub(%r{(<span class="artwork-(?:price|sold)">)}, "#{link}\n          \\1") : inner.sub("</figcaption>", "#{link}\n        </figcaption>")
       works[key] << %(<figure class="artwork">#{inner}</figure>)
