@@ -365,6 +365,42 @@ ruby -e '
   puts "by size: " + used.map { |d| "#{d[0]} #{works[d[0]].size}" }.join(", ")
 ' "$OUT"
 
+# Browse by Format page (/paintings/by-format/): every painting grouped by its shape, from
+# its size (width x height), or from its picture when no size is listed.
+ruby -e '
+  out = ARGV[0]; target = File.join(out, "paintings", "by-format", "index.html")
+  defs = [["square", "Square"], ["horizontal", "Horizontal"], ["vertical", "Vertical"]]
+  # Square in every photo, although the listed size is not.
+  fixed = { "in-the-myst-of-fire" => "square", "locked-down" => "square" }
+  works = Hash.new { |h, k| h[k] = [] }
+  Dir[File.join(out, "paintings", "*", "index.html")].sort.each do |page|
+    next if page.include?("/paintings/by-")
+    s = File.read(page, encoding: "UTF-8")
+    series = s[%r{<h1>([^<]+)</h1>}, 1].to_s.strip
+    url = page.sub(out, "").sub(/index\.html\z/, "")
+    s.scan(%r{<figure class="artwork"(?: id="([^"]+)")?>(.*?)</figure>}m).each do |id, inner|
+      dims = inner.scan(%r{<span class="artwork-meta">([^<]*)</span>}).flatten.map { |m| m.tr([0xd7].pack("U"), "x").match(/(\d+(?:\.\d+)?)[^\dx]{0,12}x\s*(\d+(?:\.\d+)?)/i) }.compact.first
+      w, h = dims ? [dims[1].to_f, dims[2].to_f] : [inner[/ width="(\d+)"/, 1].to_f, inner[/ height="(\d+)"/, 1].to_f]
+      abort "by format: no size and no picture size for #{id}" unless w > 0 && h > 0
+      key = fixed[id] || (w / h > 1.06 ? "horizontal" : h / w > 1.06 ? "vertical" : "square")
+      link = %(<span class="artwork-meta artwork-series">From <a href="#{url}##{id}">#{series}</a></span>)
+      inner = inner =~ %r{<span class="artwork-(?:price|sold)">} ? inner.sub(%r{(<span class="artwork-(?:price|sold)">)}, "#{link}\n          \\1") : inner.sub("</figcaption>", "#{link}\n        </figcaption>")
+      works[key] << %(<figure class="artwork">#{inner}</figure>)
+    end
+  end
+  used = defs.select { |d| works[d[0]].any? }
+  up = %(\n    <p class="section-top-wrap"><a class="section-top" href="#top" aria-label="Back to top of page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></p>)
+  nav = used.map { |k, label| %(<a class="price-chip format-chip" href="#format-#{k}"><span class="format-shape format-shape--#{k}"></span>#{label}</a>) }
+  groups = used.each_with_index.map do |(k, label), i|
+    list = works[k]
+    %(<section class="section series-section price-group" id="format-#{k}">\n  <div class="container">\n    <h2>#{label} <span class="price-count">#{list.size} #{list.size == 1 ? "painting" : "paintings"}</span></h2>\n    <div class="art-grid">\n      #{list.join("\n      ")}\n    </div>#{i < used.size - 1 ? up : ""}\n  </div>\n</section>)
+  end
+  s = File.read(target, encoding: "UTF-8")
+  s = s.sub("<!--FORMAT-NAV-->") { %(<nav class="price-nav" aria-label="Formats">#{nav.join}</nav>) }.sub("<!--FORMAT-GROUPS-->") { groups.join("\n") }
+  File.write(target, s)
+  puts "by format: " + used.map { |d| "#{d[0]} #{works[d[0]].size}" }.join(", ")
+' "$OUT"
+
 # The first row of paintings on each page loads right away (the rest loads while scrolling).
 ruby -e '
   Dir[File.join(ARGV[0], "**", "index.html")].each do |page|
